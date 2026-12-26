@@ -8,6 +8,8 @@ nox.options.default_venv_backend = "uv"
 nox.options.sessions = ["lint", "tests", "lowest"]
 
 PYTHONS = ["3.11", "3.12", "3.13", "3.14"]
+# Without Playwright, those of the browser cannot even be collected.
+WITHOUT_BROWSER = "--ignore=tests/e2e"
 
 
 def install_package(session: nox.Session, *arguments: str) -> None:
@@ -24,7 +26,7 @@ def tests(session: nox.Session) -> None:
     """Everything without a browser, against the built package."""
     install_package(session)
     install_groups(session, "test")
-    session.run("pytest", "-m", "not e2e", *session.posargs)
+    session.run("pytest", WITHOUT_BROWSER, *session.posargs)
 
 
 @nox.session(python=PYTHONS[0])
@@ -32,7 +34,7 @@ def lowest(session: nox.Session) -> None:
     """The oldest versions that `pyproject.toml` allows."""
     install_package(session, "--resolution=lowest-direct")
     install_groups(session, "test")
-    session.run("pytest", "-m", "not e2e", *session.posargs)
+    session.run("pytest", WITHOUT_BROWSER, *session.posargs)
 
 
 @nox.session
