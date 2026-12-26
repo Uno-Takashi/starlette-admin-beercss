@@ -1,0 +1,17 @@
+{
+  "name": "starlette-admin-beercss-frontend",
+  "private": true,
+  "type": "module",
+  "description": "Builds the files of the Python package that come from other projects.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "@material-symbols/svg-400": "0.51.0",
+    "beercss": "5.0.4",
+    "esbuild": "0.28.2",
+    "fontkit": "3.1.1",
+    "tailwindcss": "4.3.5"
+  }
+}
