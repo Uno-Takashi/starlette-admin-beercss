@@ -1,0 +1,317 @@
+/* The page around the content: top bar, drawer, titles and login. From django-beercss-admin. */
+@layer admin {
+  /* So that a field with an error, which the browser scrolls to, is not behind the top bar */
+  html {
+    scroll-padding-block-start: calc(var(--header-height) + 2rem);
+  }
+  body {
+    min-block-size: 100dvh;
+    overflow-x: clip;
+    background-color: var(--surface-container);
+  }
+  .skip-link {
+    position: fixed;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 200;
+    padding: 0.5rem 0.75rem;
+    color: var(--on-surface);
+    background-color: var(--surface);
+    border-radius: 0.5rem;
+
+    &:not(:focus) {
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+  }
+  :root:not(.dark) .dark-only,
+  :root.dark .light-only {
+    display: none;
+  }
+
+  /* ---- Page: the bar and the drawer have the colour of the page, and the content is a sheet on it. The page scrolls, so
+     that it prints whole. ---- */
+  .page {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    grid-template-areas: "header" "main" "footer";
+    min-block-size: 100dvh;
+    background: none;
+
+    > #sidebar {
+      grid-area: left;
+    }
+    > main {
+      --_side: 1rem;
+      padding: 1.5rem max(var(--_side), (100% - 90rem) / 2);
+      overflow: visible;
+      background-color: var(--surface);
+      border-radius: 1.5rem 1.5rem 0 0;
+      outline: none;
+    }
+    &:not(:has(> #sidebar)) [data-sidebar-toggle] {
+      display: none;
+    }
+  }
+  .top-bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: var(--header-height);
+    padding: 0.5rem 1rem;
+    background-color: var(--surface-container);
+  }
+  @media (width > 768px) {
+    .page:has(> #sidebar) {
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      grid-template-areas: "header header" "left main" "left footer";
+
+      > #sidebar {
+        position: sticky;
+        inset-block-start: var(--header-height);
+        block-size: calc(100dvh - var(--header-height));
+      }
+      > main {
+        --_side: 1.5rem;
+        margin-inline-end: 1rem;
+      }
+      :root[data-ready] & {
+        transition: grid-template-columns var(--motion);
+      }
+      :root[data-sidebar="closed"] & {
+        grid-template-columns: 1rem minmax(0, 1fr);
+
+        > #sidebar {
+          visibility: hidden;
+        }
+      }
+    }
+  }
+  @media (width <= 768px) {
+    #sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: 1040;
+      inline-size: min(20rem, 100vw - 3.5rem);
+      padding-block-start: 0.75rem;
+      background-color: var(--surface-container-low);
+      border-start-end-radius: 1rem;
+      border-end-end-radius: 1rem;
+      visibility: hidden;
+      translate: -100% 0;
+
+      &:dir(rtl) {
+        translate: 100% 0;
+      }
+      :root[data-ready] & {
+        transition: translate var(--motion), visibility var(--motion);
+      }
+      :root[data-drawer] & {
+        visibility: visible;
+        translate: none;
+      }
+    }
+    :root[data-drawer] .page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1030;
+      background-color: var(--overlay);
+    }
+  }
+
+  /* ---- Top bar ---- */
+  .brand {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    padding-inline: 0.25rem;
+    overflow: hidden;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--on-surface);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .brand-logo {
+    max-block-size: 2.25rem;
+  }
+  .header-tools {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+
+    @media (width <= 768px) {
+      .btn:has(> span) {
+        inline-size: 2.5rem;
+        padding: 0;
+
+        > span {
+          display: none;
+        }
+      }
+    }
+  }
+  .user-button {
+    block-size: 2.5rem;
+    margin-inline-start: 0.5rem;
+    padding: 0;
+    background: none;
+
+    > .avatar {
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      font-size: 0.875rem;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      border-radius: 50%;
+    }
+  }
+  .user-name {
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+  }
+
+  /* ---- Drawer ---- */
+  #sidebar {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 0.75rem;
+    overflow-y: auto;
+
+    > nav {
+      display: block;
+      white-space: normal;
+    }
+    ul {
+      all: unset;
+      display: block;
+    }
+    li {
+      display: block;
+    }
+    ul ul {
+      padding-inline-start: 1rem;
+    }
+    :is(a, summary) {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      min-block-size: 2.75rem;
+      padding: 0.25rem 1rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      border-radius: 1.375rem;
+
+      &:hover {
+        background-color: var(--hover);
+      }
+      &:focus-visible {
+        border-radius: 1.375rem;
+        outline-offset: -2px;
+      }
+      > i {
+        --_size: 1.25rem;
+        flex-shrink: 0;
+        inline-size: 1.25rem;
+        text-align: center;
+
+        &:not(.symbol) {
+          font-size: 1rem;
+        }
+      }
+      > span {
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+    a[aria-current="page"] {
+      color: var(--on-secondary-container);
+      background-color: var(--secondary-container);
+
+      > .symbol {
+        font-variation-settings: "FILL" 1;
+      }
+    }
+    summary::after {
+      content: "expand_more" / "";
+      margin-inline-start: auto;
+      font: 400 1.25rem/1 var(--font-icon);
+      font-feature-settings: "liga";
+      direction: ltr;
+      transition: rotate var(--motion);
+    }
+    [open] > summary::after {
+      rotate: 180deg;
+    }
+  }
+
+  /* ---- Titles: core writes heading and breadcrumbs in one row, here the breadcrumbs are above ---- */
+  .page-header > .d-flex {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 0.25rem;
+    margin-block-end: 1.25rem;
+  }
+
+  /* ---- Login ---- */
+  .login {
+    display: grid;
+    gap: 1.5rem;
+    max-inline-size: 25rem;
+    margin: 8dvh auto 0;
+
+    > .card {
+      padding: 2rem 1.5rem;
+      border-radius: var(--radius-dialog);
+
+      > h1 {
+        margin-block-end: 1.75rem;
+        font-size: 1.5rem;
+        text-align: center;
+      }
+      > .alert {
+        margin-block-end: 1.75rem;
+      }
+      > .btn {
+        margin-block-start: 1rem;
+      }
+    }
+  }
+  .login-logo {
+    max-block-size: 3rem;
+    margin-inline: auto;
+  }
+  .password-field {
+    > input {
+      padding-inline-end: 3rem;
+    }
+    > button {
+      position: absolute;
+      inset-block-start: 0.125rem;
+      inset-inline-end: 0.125rem;
+
+      &[aria-pressed="false"] > :last-child,
+      &[aria-pressed="true"] > :first-child {
+        display: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

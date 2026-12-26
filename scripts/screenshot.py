@@ -46,7 +46,9 @@ def build_app(theme: str):
     from app import build_app
     from starlette_admin.theme import DefaultTheme
 
-    return build_app(DefaultTheme() if theme == "core" else None)
+    from starlette_admin_beercss import BeerCssTheme
+
+    return build_app(DefaultTheme() if theme == "core" else BeerCssTheme())
 
 
 @contextmanager

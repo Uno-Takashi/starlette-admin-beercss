@@ -1,3 +1,9 @@
-"""Beer CSS theme for starlette-admin."""
+"""Beer CSS (Material Design 3) for starlette-admin."""
 
 __version__ = "0.0.0"
+
+from .domain.errors import ThemeError
+from .icons import BeerCssIcons
+from .theme import BeerCssConfig, BeerCssTheme
+
+__all__ = ["BeerCssConfig", "BeerCssIcons", "BeerCssTheme", "ThemeError"]

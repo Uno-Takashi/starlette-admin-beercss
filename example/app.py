@@ -44,6 +44,8 @@ from starlette_admin.theme import BaseTheme
 from starlette_admin.types import RowActionsDisplayType
 from starlette_admin.widgets import CardRowWidget, ColumnWidget, StatWidget, TableWidget
 
+from starlette_admin_beercss import BeerCssTheme
+
 # Every language of starlette-admin.
 LANGUAGES = ["en", "de", "fr", "pt", "ru", "tr", "zh", "zh_Hant"]
 
@@ -287,7 +289,7 @@ def build_app(theme: BaseTheme | None = None, templates_dir: str = "templates") 
         engine,
         title="Beer Library",
         secret_key="only-for-this-demo",
-        theme=theme,
+        theme=theme or BeerCssTheme(),
         templates_dir=templates_dir,
         i18n_config=I18nConfig(language_switcher=LANGUAGES),
         timezone_config=TimezoneConfig(timezone_switcher=["UTC", "Europe/Berlin", "Asia/Tokyo", "America/New_York"]),
