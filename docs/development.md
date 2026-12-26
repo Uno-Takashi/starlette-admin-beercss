@@ -24,6 +24,17 @@ starlette-admin; a test fails when one is missing.
 
 VS Code forwards the port of the container. Without VS Code, run the command outside the container; it needs only uv.
 
+## A preview without a server
+
+```bash
+uv run python scripts/build_preview.py build/preview
+```
+
+Open `build/preview/index.html` in a browser. It has the lists, forms and dashboards of the example as static pages, in
+eight languages. The first three objects of each list have pages (`--objects`). Saving, running actions, filters and
+searching in a list need a server. CI publishes the same folder on
+<https://uno-takashi.github.io/starlette-admin-beercss/> once all tests on `main` have passed.
+
 ## Tests
 
 | Command | |
