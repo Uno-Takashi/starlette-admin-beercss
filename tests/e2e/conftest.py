@@ -57,8 +57,11 @@ def is_missing(answer: Response) -> bool:
 
 
 @pytest.fixture
-def watched(browser: Browser):
-    """A new page. Every error on it fails the test, and every file that does not load."""
+def watched(browser: Browser, server: str):
+    """A new page. Every error on it fails the test, and every file that does not load.
+
+    It needs the server, so that the server runs until the page is closed.
+    """
     context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="en", reduced_motion="reduce")
     page = context.new_page()
     problems: list[str] = []

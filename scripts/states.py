@@ -138,7 +138,8 @@ def help_popover(page: Page) -> None:
 
 
 def counted(page: Page) -> None:
-    page.locator("text=Visitors").scroll_into_view_if_needed()
+    # It counts while it is in the window.
+    page.locator("[data-countup]").scroll_into_view_if_needed()
     # The number starts again at 0 when it leaves the window, which a picture of the whole page makes it do.
     page.locator("text=1,284").evaluate("number => number.replaceWith(number.cloneNode(true))")
     page.evaluate("scrollTo(0, 0)")
