@@ -10,9 +10,10 @@ from dataclasses import dataclass
 from typing import Any, Literal, get_args
 
 from starlette.requests import Request
-from starlette_admin.theme import BaseTheme, IconSet
+from starlette_admin.theme import BaseTheme, ClassMap, IconSet
 
 from . import __version__
+from .classes import BeerCssClasses
 from .domain.errors import ThemeError
 from .icons import BeerCssIcons
 
@@ -46,6 +47,9 @@ class BeerCssTheme(BaseTheme):
         if color_scheme not in get_args(ColorScheme):
             raise ThemeError(f"color_scheme must be one of {', '.join(get_args(ColorScheme))}, not {color_scheme!r}.")
         self.config = BeerCssConfig(color_scheme=color_scheme)
+
+    def get_class_map(self) -> ClassMap:
+        return BeerCssClasses()
 
     def get_icon_set(self) -> IconSet:
         return BeerCssIcons()

@@ -1,0 +1,346 @@
+/* Material Design's look for the parts of core's pages: buttons, cards, menus, dialogs, tables, tabs and messages. */
+@layer admin {
+  /* ---- Buttons: filled, tonal, outlined (a plain `.btn`) and text buttons ---- */
+  .btn {
+    --_text: var(--primary);
+    --_hover: color-mix(in srgb, var(--_text) 10%, var(--_fill));
+
+    box-sizing: border-box;
+    block-size: 2.5rem;
+    min-block-size: 0;
+    padding-block: 0;
+    border-radius: 1.25rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    > i {
+      --_size: 1.125rem;
+    }
+  }
+  .btn-primary {
+    --_text: var(--on-primary);
+    --_hover: color-mix(in srgb, var(--primary) 90%, var(--on-primary));
+  }
+  :is(.btn-secondary, .btn-light) {
+    --_fill: var(--secondary-container);
+    --_text: var(--on-secondary-container);
+    --_line: transparent;
+  }
+  .btn-success {
+    --_text: var(--on-success);
+  }
+  .btn-danger {
+    --_text: var(--on-error);
+  }
+  :is(.btn-outline-danger, .btn-ghost-danger) {
+    --_text: var(--error);
+  }
+  .btn-outline-danger {
+    --_line: var(--outline-variant);
+  }
+  .btn.btn-link {
+    text-decoration: none;
+  }
+  .btn-sm {
+    block-size: 2rem;
+    padding-inline: 0.75rem;
+    border-radius: 1rem;
+  }
+  :is(.btn-icon, .btn-action) {
+    inline-size: 2.5rem;
+    padding: 0;
+
+    &:is(.btn-ghost, .btn-action) {
+      --_text: var(--on-surface-variant);
+    }
+    &.btn-sm {
+      inline-size: 2rem;
+    }
+    > i {
+      --_size: 1.25rem;
+    }
+  }
+  /* Beer CSS has this pseudo-element for the light on a button under the pointer. */
+  .btn.dropdown-toggle::after {
+    position: static;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .btn-close {
+    border-radius: 0;
+  }
+
+  /* ---- Cards ---- */
+  .card-header {
+    min-block-size: 3.5rem;
+    padding: 0.75rem 1.25rem;
+  }
+  .card-body {
+    padding: 1.25rem;
+  }
+  .card-footer {
+    padding: 0.75rem 1.25rem;
+  }
+  .card-title {
+    font-size: 1rem;
+  }
+  /* The search field of a list */
+  .card-title > form > .input-group {
+    align-items: center;
+    inline-size: min(20rem, 100%);
+    background-color: var(--surface-container-high);
+    border-radius: 1.375rem;
+
+    &:focus-within {
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    > input {
+      padding-inline: 1.25rem 0;
+      border: 0;
+      box-shadow: none;
+    }
+    > .btn {
+      --_text: var(--on-surface-variant);
+      --_line: transparent;
+
+      inline-size: 2.75rem;
+      padding: 0;
+      border-radius: 1.375rem;
+    }
+  }
+  /* The corners of what is in a card */
+  .card > .table-responsive:last-child {
+    border-end-start-radius: var(--radius);
+    border-end-end-radius: var(--radius);
+  }
+  .inline-formset {
+    border-width: 1px 0 0;
+
+    > .card-header {
+      color: inherit;
+      background: none;
+
+      .text-white {
+        color: inherit;
+      }
+    }
+  }
+
+  /* Core writes the number of an inline row and its delete button in two lines. */
+  .inline-row > .mb-2 + input + .text-end {
+    margin-block-start: -2.25rem;
+  }
+
+  /* ---- Menus ---- */
+  .dropdown-menu {
+    &:not(.p-2, .p-3) {
+      padding: 0.25rem;
+    }
+    --tblr-bg-surface: var(--surface-container-high);
+
+    border: 0;
+    border-radius: var(--radius-menu);
+  }
+  .dropdown-item {
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+
+    > i {
+      --_size: 1.25rem;
+      color: var(--on-surface-variant);
+    }
+    &:is(.active, [aria-pressed="true"]) {
+      color: var(--on-secondary-container);
+      background-color: var(--secondary-container);
+
+      > i {
+        color: inherit;
+      }
+    }
+    &.text-danger > i {
+      color: inherit;
+    }
+  }
+
+  /* ---- Dialogs and popovers ---- */
+  .modal-content {
+    --tblr-bg-surface: var(--surface-container-high);
+
+    border: 0;
+  }
+  .modal-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+  .popover {
+    --tblr-bg-surface: var(--surface-container-high);
+
+    border: 0;
+  }
+  .popover-arrow::before {
+    outline: 0;
+  }
+  .tooltip-inner {
+    color: var(--inverse-on-surface);
+    background-color: var(--inverse-surface);
+    border-radius: var(--radius-field);
+  }
+  .tooltip-arrow::before {
+    background-color: var(--inverse-surface);
+  }
+
+  /* ---- Tables ---- */
+  .table {
+    border-collapse: collapse;
+
+    th {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    /* In Beer CSS a cell has the colour of its row once more, which a colour that is not opaque shows. */
+    :is(thead, tbody, tr, th, td) {
+      background-color: transparent;
+    }
+    > tbody > tr:hover {
+      background-color: var(--hover);
+    }
+  }
+  .table-bordered :is(th, td) {
+    border-width: 0 0 1px;
+
+    tr:last-child > & {
+      border-width: 0;
+    }
+  }
+  /* On a phone the name of an attribute is above its value. */
+  @media (width < 768px) {
+    .table-mobile-md td:first-child:not(:last-child) {
+      padding-block-end: 0;
+      border-width: 0;
+    }
+  }
+  .card-table :is(th, td) {
+    &:first-child {
+      padding-inline-start: 1.25rem;
+    }
+    &:last-child {
+      padding-inline-end: 1.25rem;
+    }
+  }
+  /* Links in a table look like text until the pointer is on them. */
+  td a:not(.btn, .dropdown-item, .badge) {
+    color: var(--on-surface);
+    text-decoration: underline;
+    text-decoration-color: var(--outline);
+    text-underline-offset: 4px;
+  }
+  /* A value that can be edited in the list has a dashed line already. */
+  td[data-sa-inline-editable] a:not(.btn) {
+    text-decoration: none;
+  }
+  td > .d-flex > a[title] {
+    padding: 0.25rem;
+    color: var(--on-surface-variant);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--on-surface);
+    }
+  }
+
+  /* ---- Tabs and pages ---- */
+  .nav {
+    .nav-link {
+      padding: 0.75rem 1rem;
+      font-weight: 500;
+
+      &:hover {
+        color: var(--on-surface);
+      }
+      &.active {
+        color: var(--primary);
+        box-shadow: none;
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: auto 1rem 0;
+          block-size: 3px;
+          background-color: var(--primary);
+          border-radius: 3px 3px 0 0;
+        }
+      }
+    }
+  }
+  .card-header-tabs {
+    gap: 0;
+    margin: -0.75rem -1rem;
+  }
+  .pagination {
+    gap: 0.125rem;
+  }
+  .page-item {
+    margin: 0;
+
+    > .page-link.page-link {
+      block-size: 2.25rem;
+      min-inline-size: 2.25rem;
+      border: 0;
+      border-radius: 1.125rem;
+    }
+    &.active > .page-link {
+      color: var(--on-secondary-container);
+      background-color: var(--secondary-container);
+    }
+    &.disabled > .page-link {
+      opacity: 0.5;
+    }
+  }
+  .breadcrumb-item + .breadcrumb-item::before {
+    content: "chevron_right" / "";
+    padding: 0;
+    font: 400 1.25rem/1.5rem var(--font-icon);
+    font-feature-settings: "liga";
+    direction: ltr;
+  }
+
+  /* ---- Messages and labels: a colour of Material is a pair, one for the surface and one for the text on it ---- */
+  .alert {
+    color: var(--on-surface);
+    background-color: var(--surface-container-high);
+    border: 0;
+  }
+  :is(.alert-success, .text-bg-success) {
+    color: var(--on-success-container);
+    background-color: var(--success-container);
+  }
+  .alert-warning {
+    color: var(--on-warning-container);
+    background-color: var(--warning-container);
+  }
+  :is(.alert-danger, .text-bg-danger) {
+    color: var(--on-error-container);
+    background-color: var(--error-container);
+  }
+  .alert-info {
+    color: var(--on-info-container);
+    background-color: var(--info-container);
+  }
+  div.card > .alert {
+    border-radius: 0;
+  }
+  .badge {
+    padding: 0.1875rem 0.5rem;
+    color: var(--on-surface-variant);
+    background-color: var(--surface-container-highest);
+    border-radius: 0.5rem;
+  }
+  .badge:is(.bg-primary, .bg-primary-lt, .text-bg-primary) {
+    color: var(--on-secondary-container);
+    background-color: var(--secondary-container);
+  }
+}

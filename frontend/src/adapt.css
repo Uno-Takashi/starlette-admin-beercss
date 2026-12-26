@@ -1,9 +1,11 @@
 /* Beer CSS's reset is made for pages that use nothing but Beer CSS. Core, its widgets and applications write ordinary
    HTML, so here the reset becomes a little more ordinary. Beer CSS's elements come later and are not affected. */
 
-/* Links in a text break over lines. */
+/* Links in a text break over lines, and a card can be a link. */
 a {
   display: inline;
+  align-items: normal;
+  justify-content: normal;
 }
 /* Beer CSS turns a `div` with a field in it into a line. */
 div:not([class]):not(:has(> menu, > .beer-tooltip)) {
