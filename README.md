@@ -9,6 +9,9 @@ applications, in Material Design 3. It is built on [Beer CSS](https://www.beercs
 
 ![A list with a menu for each row](docs/images/list.png)
 
+**[Look at the preview](https://uno-takashi.github.io/starlette-admin-beercss/)**: the example as static pages, in all languages,
+light and dark. Saving and running actions need a server, so they do nothing there.
+
 - **Nothing to rewrite.** Views, fields, actions and widgets stay as they are. The theme is one argument.
 - **One colour is enough.** The light and the dark scheme are computed from it, and text on them is always readable.
 - **Light and dark.** The page follows the system, and each user can choose. It has its colours before it is drawn.

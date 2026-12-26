@@ -1,10 +1,15 @@
+import subprocess
+import sys
 from collections.abc import Callable
+from pathlib import Path
 
 import pytest
 from app import build_app
 from starlette.testclient import TestClient
 
 from starlette_admin_beercss import BeerCssTheme
+
+ROOT = Path(__file__).parents[1]
 
 
 @pytest.fixture(scope="session")
@@ -24,3 +29,12 @@ def sign_in() -> Callable[..., TestClient]:
 @pytest.fixture(scope="module")
 def client(sign_in) -> TestClient:
     return sign_in()
+
+
+@pytest.fixture(scope="session")
+def preview(tmp_path_factory) -> Path:
+    """The example as static pages."""
+    folder = tmp_path_factory.mktemp("preview")
+    command = [sys.executable, ROOT / "scripts/build_preview.py", folder]
+    subprocess.run([*command, "--objects", "1", "--languages", "en", "de", "zh_Hant"], check=True)
+    return folder
