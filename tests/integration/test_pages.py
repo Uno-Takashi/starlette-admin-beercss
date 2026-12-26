@@ -40,7 +40,7 @@ def test_the_files_of_a_page(client, path):
     names = [file.partition("/static/")[2].partition("?")[0] for file in files]
     # The order of the links is the order of the cascade layers.
     ours = ["vendor/beercss.min", "tokens", "tabler-compat", "shell", "parts", "fields", "vendor/symbols.min"]
-    ours = [f"css/{name}.css" for name in ours]
+    ours = [f"css/{name}.css" for name in [*ours, "widgets-compat", "widgets"]]
     assert [name for name in names if name in ours] == ours
     # Tabler's script stays, its stylesheets and the font of core do not.
     assert "js/vendor/tabler.min.js" in names
