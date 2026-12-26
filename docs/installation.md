@@ -14,6 +14,10 @@ Safari 18, Firefox 128 or newer. The tests run in the current Chromium, Firefox 
 
 ## Set up
 
+```bash
+pip install starlette-admin-beercss
+```
+
 Pass the theme to the admin. Nothing else changes, whatever ORM the application uses:
 
 ```python
