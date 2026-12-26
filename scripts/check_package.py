@@ -60,7 +60,7 @@ def check_installation() -> None:
     assert "site-packages" in starlette_admin_beercss.__file__, (
         f"Not the installed package: {starlette_admin_beercss.__file__}"
     )
-    description = metadata(NAME).get_payload()
+    description = metadata(NAME)["Description"]
     assert "](https://" in description
     assert not re.search(r"\]\((?!http)", description), "The page on PyPI has a link into the repository"
 

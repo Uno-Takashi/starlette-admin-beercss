@@ -42,8 +42,9 @@ searching in a list need a server. CI publishes the same folder on
 | `uv run pytest` | Everything, the browser tests in Chromium |
 | `uv run pytest -n0 -k name` | One test, without parallel processes, for debugging |
 | `uv run pytest -m "not e2e"` | Without the browser |
-| `uv run nox` | Every supported Python and the lowest versions, against the built package |
-| `uv run nox -s package` | The wheel in an environment with nothing but starlette-admin |
+| `uv run nox` | Every supported Python, the lowest versions, the wheel and the source archive |
+| `uv run nox -s package` | The wheel with nothing but starlette-admin |
+| `uv run nox -s sdist` | The tests in the unpacked source archive |
 | `uv run nox -s e2e` | The browser tests and all pictures in Chromium, Firefox and WebKit |
 | `uv run nox -s "e2e(browser='firefox')"` | The same in one of them |
 | `uv run ruff check . && uv run ruff format --check .` | Style |
