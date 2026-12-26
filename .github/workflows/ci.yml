@@ -38,10 +38,10 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -m "not e2e"
-      - name: The other Python versions and the lowest versions
+      - name: The other Python versions, the lowest versions and the wheel
         env:
           UV_PYTHON_PREFERENCE: only-managed
-        run: uv run nox -s tests-3.11 tests-3.12 tests-3.13 lowest
+        run: uv run nox -s tests-3.11 tests-3.12 tests-3.13 lowest package
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: lts/*

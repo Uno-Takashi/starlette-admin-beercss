@@ -1,0 +1,28 @@
+version: 2
+
+# One pull request a month for each ecosystem, because the CI minutes of a private repository are limited.
+# cooldown: a version becomes an update candidate only a day after it is published.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 1 }
+    commit-message: { prefix: ci }
+    groups: { actions: { patterns: ["*"] } }
+  - package-ecosystem: uv
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 1 }
+    commit-message: { prefix: build }
+    groups: { python: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: monthly }
+    cooldown: { default-days: 1 }
+    commit-message: { prefix: build }
+    groups: { assets: { patterns: ["*"] } }
+  - package-ecosystem: devcontainers
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 1 }
+    commit-message: { prefix: build }

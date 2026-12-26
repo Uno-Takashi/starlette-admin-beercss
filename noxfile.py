@@ -1,11 +1,13 @@
 """The version matrix. `uv run nox` runs the sessions that need no browser."""
 
 import os
+import shutil
+from pathlib import Path
 
 import nox
 
 nox.options.default_venv_backend = "uv"
-nox.options.sessions = ["lint", "tests", "lowest"]
+nox.options.sessions = ["lint", "tests", "lowest", "package"]
 
 PYTHONS = ["3.11", "3.12", "3.13", "3.14"]
 # Without Playwright, those of the browser cannot even be collected.
@@ -42,6 +44,23 @@ def lint(session: nox.Session) -> None:
     install_groups(session, "dev")
     session.run("ruff", "check", ".")
     session.run("ruff", "format", "--check", ".")
+
+
+@nox.session
+def package(session: nox.Session) -> None:
+    """The wheel with nothing but starlette-admin.
+
+    Argument: a wheel that is already built.
+    """
+    folder = Path(session.create_tmp()) / "dist"
+    shutil.rmtree(folder, ignore_errors=True)
+    if session.posargs:
+        [wheel] = session.posargs
+    else:
+        session.run("uv", "build", "--quiet", "--out-dir", str(folder), external=True)
+        [wheel] = map(str, folder.glob("*.whl"))
+    session.install(wheel)
+    session.run("python", "scripts/check_package.py")
 
 
 @nox.session
