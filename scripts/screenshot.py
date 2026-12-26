@@ -2,8 +2,9 @@
 
     uv run python scripts/screenshot.py OUT [--only list,edit] [--browser webkit] [--axe] [--theme core]
 
-`--theme core` takes the same pictures of starlette-admin's own theme. `--axe` compares with it: it lists the rules that
-more elements break here than there. ACCENT, BASE and RADIUS in the environment set the options of the theme.
+It fails when a script fails, a state cannot be reached or a page is wider than its window. `--axe` also fails when more
+elements break a rule here than in the same state of starlette-admin's own theme. `--theme core` takes pictures of that
+theme. ACCENT, BASE and RADIUS in the environment set the options of this one.
 """
 
 import argparse
@@ -118,6 +119,8 @@ def run_variant(browser: Browser, base: str, variant: str, names: list[str], opt
             open_state(page, base, state)
         except Exception as error:
             result.problems.append(f"{name}-{variant}: {str(error).splitlines()[0]}")
+        if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+            result.problems.append(f"{name}-{variant}: wider than the window")
         page.screenshot(path=options.out / f"{name}-{variant}.png", full_page=state.whole_page)
         if options.axe:
             result.violations[f"{name}-{variant}"] = violations(page)
@@ -149,7 +152,7 @@ def choose_jobs(only: list[str]) -> list[Job]:
     )
 
 
-def take(options: argparse.Namespace) -> dict[str, Violations]:
+def take(options: argparse.Namespace) -> Result:
     options.out.mkdir(parents=True, exist_ok=True)
     jobs = choose_jobs(options.only)
     parts = [part for part in (jobs[number::WORKERS] for number in range(WORKERS)) if part]
@@ -159,23 +162,29 @@ def take(options: argparse.Namespace) -> dict[str, Violations]:
             result.add(part.result())
     for problem in dict.fromkeys(result.problems):
         print(f"PROBLEM {options.theme}: {problem}")
-    return result.violations
+    return result
 
 
 def count(found: Violations, rule: str) -> int:
     return len(found.get(rule, []))
 
 
-def compare(ours: dict[str, Violations], core: dict[str, Violations]) -> None:
-    """The rules that more elements break here than in the same state of core's theme."""
+def compare(ours: dict[str, Violations], core: dict[str, Violations]) -> bool:
+    """Whether no rule is broken by more elements here than in the same state of core's theme."""
     rules = {rule for found in ours.values() for rule in found}
-    print(f"axe: {len(ours)} states, {len(rules)} rules broken: {', '.join(sorted(rules))}")
-    for state, found in ours.items():
-        for rule in found:
-            if count(found, rule) > count(core[state], rule):
-                print(f"- {state}: {rule}, {count(found, rule)} elements, in core {count(core[state], rule)}")
-                for node in dict.fromkeys(found[rule][:4]):
-                    print(f"    {node[:200]}")
+    print(f"axe: {len(ours)} pictures, {len(rules)} rules broken: {', '.join(sorted(rules))}")
+    worse = [
+        (state, rule)
+        for state, found in ours.items()
+        for rule in found
+        if count(found, rule) > count(core[state], rule)
+    ]
+    for state, rule in worse:
+        print(f"- {state}: {rule}, {count(ours[state], rule)} elements, in core {count(core[state], rule)}")
+        for node in dict.fromkeys(ours[state][rule][:4]):
+            print(f"    {node[:200]}")
+    print(f"axe: {len(worse)} differences from core")
+    return not worse
 
 
 def main() -> None:
@@ -187,8 +196,11 @@ def main() -> None:
     parser.add_argument("--axe", action="store_true")
     options = parser.parse_args()
     ours = take(options)
+    passed = not ours.problems
     if options.axe and options.theme != "core":
-        compare(ours, take(argparse.Namespace(**vars(options) | {"theme": "core", "out": options.out / "core"})))
+        core = take(argparse.Namespace(**vars(options) | {"theme": "core", "out": options.out / "core"}))
+        passed = compare(ours.violations, core.violations) and passed
+    sys.exit(not passed)
 
 
 if __name__ == "__main__":
