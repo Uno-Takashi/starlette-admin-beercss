@@ -1,6 +1,6 @@
 version: 2
 
-# One pull request a month for each ecosystem, because the CI minutes of a private repository are limited.
+# One pull request a month for each ecosystem.
 # cooldown: a version becomes an update candidate only a day after it is published.
 updates:
   - package-ecosystem: github-actions

@@ -39,8 +39,7 @@ VS Code forwards the port of the container. Without VS Code, run the command out
 
 The browsers use four processes. More make Firefox run into timeouts.
 
-CI runs on Linux, and in Chromium only, because the minutes of a private repository are limited. Run the other two in the
-container before a change of the look is merged.
+CI runs the same on Linux, with a job for each browser. When one fails, its pictures are attached to the run.
 
 CI also looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check
 before a push, run it outside the container:
@@ -140,8 +139,7 @@ For trials, do the same on [TestPyPI](https://test.pypi.org/manage/account/publi
 
 1. Every pull request adds what users notice to `CHANGELOG.md`, under `## Unreleased`. This text becomes the notes of the
    release.
-2. Run `uv run nox -s e2e package` in the container. CI has only Chromium.
-3. When CI on `main` has passed, open *Actions*, *Release*, *Run workflow* on GitHub, and choose the next version:
+2. When CI on `main` has passed, open *Actions*, *Release*, *Run workflow* on GitHub, and choose the next version:
 
    | Choice | 1.2.3 becomes | For |
    |---|---|---|

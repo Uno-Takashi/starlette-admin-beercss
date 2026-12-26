@@ -16,7 +16,7 @@ Read `docs/development.md` and `.specify/memory/constitution.md` first; their ru
 - One small pull request per section, from a fresh `origin/main`. Never push to `main`.
 - **Merging**: `gh pr merge --merge` once CI has run and every check is green. An empty list of checks is not green.
 - Only versions that were published at least a day ago, like the `cooldown` of Dependabot.
-- CI stays on Linux. While the repository is private, its minutes are limited: Firefox and WebKit run in the Dev Container.
+- CI stays on Linux.
 
 ## 1. Prepare
 

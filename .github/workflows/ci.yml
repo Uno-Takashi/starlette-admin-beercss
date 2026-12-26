@@ -13,7 +13,6 @@ concurrency:
 permissions:
   contents: read
 
-# Few jobs: the minutes of a private repository are limited, and each job counts as at least one.
 jobs:
   checks:
     name: Lint and tests
@@ -51,10 +50,14 @@ jobs:
       - name: The committed files match their sources
         run: npm --prefix frontend run check
 
-  chromium:
-    name: Chromium
+  browser:
+    name: Browser, ${{ matrix.browser }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -62,11 +65,12 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
-      # Firefox and WebKit run in the Dev Container, before a release.
-      - run: uv run --only-group dev nox -s "e2e(browser='chromium')"
+      - env:
+          BROWSER: ${{ matrix.browser }}
+        run: uv run --only-group dev nox -s "e2e(browser='$BROWSER')"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: failure()
         with:
-          name: pictures
+          name: pictures-${{ matrix.browser }}
           path: artifacts
           retention-days: 7
