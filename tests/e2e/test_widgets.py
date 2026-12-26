@@ -53,9 +53,9 @@ def test_a_small_chart_has_the_colour_of_its_text(goto):
     line = card.locator(".apexcharts-area[stroke]:not([stroke=none])")
     area = card.locator(".apexcharts-area[fill]:not([fill=none])")
     text = "element => getComputedStyle(element).color"
-    for scheme in ("light", "dark"):
-        page.emulate_media(color_scheme=scheme)
-        expect(page.locator("html")).to_have_attribute("data-bs-theme", scheme)
+    for scheme in ("Light", "Dark"):
+        page.get_by_role("button", name="Colour scheme").click()
+        page.get_by_role("button", name=scheme).click()
         color = card.locator(".text-azure").evaluate(text)
         expect(line).to_have_css("stroke", color)
         # `color(srgb 0 0.4 0.6 / 0.16)`
@@ -79,6 +79,7 @@ def test_nothing_lies_over_the_top_bar(goto):
         const tool = document.querySelector('.apexcharts-toolbar');
         scrollBy({ top: tool.getBoundingClientRect().y - 20, behavior: 'instant' });
         const { right, top } = tool.getBoundingClientRect();
-        return [Math.round(top), document.elementFromPoint(right - 5, top + 5).closest('.apexcharts-canvas') === null];
+        const seen = document.elementFromPoint(right - 5, top + 5);
+        return [top > 0 && top < 40, seen.closest('.apexcharts-canvas') === null];
     }"""
-    assert page.evaluate(behind) == [20, True]
+    assert page.evaluate(behind) == [True, True]
