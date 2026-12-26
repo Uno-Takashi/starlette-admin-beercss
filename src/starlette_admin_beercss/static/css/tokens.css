@@ -1,0 +1,159 @@
+/* Tokens. First those that Beer CSS does not have, from django-beercss-admin; then Tabler's names for the tokens of this
+   theme, the only thing that the `*-compat.css` files and the stylesheets of core read. */
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    /* Colours that say something, each in the four roles that Material gives a colour. */
+    --success: light-dark(#146c2e, #6dd58c);
+    --on-success: light-dark(#fff, #0a3818);
+    --success-container: light-dark(#c4eed0, #0f5223);
+    --on-success-container: light-dark(#072711, #c4eed0);
+    --warning: light-dark(#7a5900, #fabd30);
+    --on-warning: light-dark(#fff, #402d00);
+    --warning-container: light-dark(#ffdf9e, #5c4200);
+    --on-warning-container: light-dark(#261900, #ffdf9e);
+    --info: light-dark(#0b57d0, #a8c7fa);
+    --on-info: light-dark(#fff, #062e6f);
+    --info-container: light-dark(#d3e3fd, #0842a0);
+    --on-info-container: light-dark(#041e49, #d3e3fd);
+
+    --hover: color-mix(in srgb, var(--on-surface) 8%, transparent);
+    /* The corners of a card. The others are in Material's proportion to it. */
+    --radius: 0.75rem;
+    --radius-field: calc(var(--radius) / 3);
+    --radius-menu: calc(var(--radius) * 4 / 3);
+    --radius-dialog: calc(var(--radius) * 7 / 3);
+    --motion: var(--speed3) cubic-bezier(0.2, 0, 0, 1);
+    --header-height: 4rem;
+    --sidebar-width: 17rem;
+    --control-height: 2.75rem;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  :root {
+    --tblr-body-color: var(--on-surface);
+    --tblr-body-bg: var(--surface);
+    --tblr-secondary-color: var(--on-surface-variant);
+    --tblr-bg-surface: var(--surface-container-low);
+    --tblr-bg-surface-secondary: var(--surface-container-highest);
+    --tblr-bg-forms: transparent;
+    --tblr-active-bg: var(--hover);
+    --tblr-border-width: 1px;
+    --tblr-border-color: var(--outline-variant);
+    --tblr-border-color-translucent: var(--outline-variant);
+    --tblr-border-color-active: var(--outline);
+    --tblr-border-radius: var(--radius);
+    --tblr-border-radius-sm: var(--radius-field);
+    --tblr-border-radius-lg: var(--radius-dialog);
+    --tblr-focus-ring-color: transparent;
+    --tblr-focus-border-color: var(--primary);
+    --tblr-link-color: var(--primary);
+
+    --tblr-primary: var(--primary);
+    --tblr-primary-fg: var(--on-primary);
+    --tblr-secondary: var(--on-surface-variant);
+    --tblr-success: var(--success);
+    --tblr-warning: var(--warning);
+    --tblr-danger: var(--error);
+    --tblr-info: var(--info);
+
+    --tblr-font-weight-medium: 500;
+    --tblr-font-weight-bold: 500;
+    --tblr-box-shadow: none;
+    --tblr-box-shadow-dropdown: var(--elevate2);
+    --tblr-box-shadow-modal: var(--elevate3);
+    --tblr-table-hover-bg: var(--hover);
+    --tblr-table-hover-color: var(--on-surface);
+  }
+}
+
+/* Scripts of core read these with `getPropertyValue`. A registered colour comes back as `rgb()`, any other token as the
+   text `light-dark(...)`, which ApexCharts cannot read. */
+@property --tblr-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --tblr-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --tblr-success {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --tblr-warning {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --tblr-danger {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --tblr-info {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* Where Beer CSS's rules for plain elements meet core's markup */
+@layer theme {
+  /* Beer CSS makes every button a filled one, and hides an input that is not in its `.field`. These have rules of their
+     own, which expect the button and the input of the browser. */
+  button:is(.btn-close, .dropdown-item),
+  :is(.select2-container, .jsoneditor, .tox, .flatpickr-calendar) button,
+  :is(input, select, textarea):not(:is(.field, .checkbox, .radio, .switch, .slider, button, .button) > *) {
+    all: revert;
+    box-sizing: border-box;
+    font-family: inherit;
+
+    &::before,
+    &::after {
+      all: revert;
+    }
+  }
+  [hidden] {
+    display: none !important;
+  }
+  /* Its headings are for posters. */
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+  :is(h2, h3, h4, h5, h6) {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  h3 {
+    font-size: 1.125rem;
+  }
+  a:not([class]) {
+    color: var(--primary);
+  }
+  p a:not([class]) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:focus-visible {
+    border-radius: var(--radius-field);
+    outline-offset: 2px;
+  }
+  /* `fill` in a stylesheet wins over the attribute, and pictures of lines have `fill="none"`. */
+  svg[fill="none"] {
+    fill: none;
+  }
+}
