@@ -121,7 +121,7 @@ stylesheets and their order.
 
 Specifications are kept in `specs/`. Every change is a small pull request with an entry under `## Unreleased` in
 `CHANGELOG.md` if users notice it. A new option needs a test and a line in these documents. A change of
-`tabler-compat.css` or `widgets-compat.css` needs a line in [Shared files](shared-files.md).
+`tabler-compat.css` or `widgets-compat.css` belongs into the sister themes too, see [Shared files](shared-files.md).
 
 ## A new version of starlette-admin
 
