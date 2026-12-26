@@ -27,8 +27,8 @@ src/starlette_admin_beercss/
   theme.py  classes.py  icons.py       # what `Admin(theme=...)` uses
   domain/                              # colours in plain Python
   templates/                           # shell, menu, login
-  static/css/                          # tokens, compat (2 shared files), theme
-  static/css/vendor/, static/fonts/    # built by frontend/
+  static/starlette_admin_beercss/      # tokens, compat (2 shared files), theme
+    css/vendor/, fonts/                # built by frontend/
 frontend/                              # the build (Node.js, development only)
 example/                               # every page, field and widget of core
 scripts/                               # pictures with axe, class names without a style
