@@ -20,7 +20,13 @@
 {% endblock %}
 {# The text has a font of the system, so nothing is loaded from another server. #}
 {% block fonts %}{% endblock %}
-{% block core_inline_css %}{% endblock %}
+{# After the stylesheets of the fields: those of Select2 and flatpickr are in no layer. #}
+{% block core_inline_css %}
+    <link rel="stylesheet"
+          href="{{ static_url(request, 'css/widgets-compat.css', v=theme_config.version) }}">
+    <link rel="stylesheet"
+          href="{{ static_url(request, 'css/widgets.css', v=theme_config.version) }}">
+{% endblock %}
 {% block core_js %}
     {{ super() }}
     <script src="{{ static_url(request, 'js/shell.js', v=theme_config.version) }}"></script>
