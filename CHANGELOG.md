@@ -19,6 +19,13 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - A page on paper has no empty column for the menu, and a page with the dark scheme prints dark text on white
 - Icons, switches, badges and filled buttons are printed, and icons, checkboxes and switches can be seen in the
   contrast themes of a system ("forced colours")
+- Several `StatWidget`s with charts stay in one row, also after the window became smaller
+- `StatWidget(color=…)` and the classes `text-…` take all colour names of Tabler, such as `azure` and `purple`, and
+  `secondary`. `btn-info`, `btn-warning` and the buttons `btn-outline-…` have a style
+- The small chart of a `StatWidget` has the colour of its text in every notation, and follows the colour scheme
+- Titles of the axes, rings and heat maps of a chart can be read on a dark page
+- Words that a search has found can be read on a dark page, and the hint in a field for several values is darker
+- The link "Skip to main content" is no longer behind the top bar
 
 ## 0.1.0 (2026-12-26)
 

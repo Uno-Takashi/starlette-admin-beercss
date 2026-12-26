@@ -33,6 +33,7 @@ from starlette_admin.storage import LocalStorage
 from starlette_admin.types import RowActionsDisplayType, RowActionsPosition
 from starlette_admin.widgets import (
     Breakpoints,
+    CardRowWidget,
     ChartWidget,
     ColumnWidget,
     DividerWidget,
@@ -125,6 +126,10 @@ async def loans(request: Request) -> list[dict]:
     return [{"name": "Loans", "data": [12, 19, 15, 22, 28, 24]}, {"name": "Returns", "data": [9, 14, 17, 18, 21, 26]}]
 
 
+async def per_week(request: Request) -> list[dict]:
+    return [{"name": "A week", "data": [3, 5, 4, 7, 6, 9, 4]}]
+
+
 async def shares(request: Request) -> list[int]:
     return [44, 31, 25]
 
@@ -139,13 +144,20 @@ async def opening_hours(request: Request) -> list[list[str]]:
 
 def widgets_page(request: Request) -> ColumnWidget:
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+    figures = [("Visitors", "azure"), ("Members", "purple"), ("Returned", "green"), ("Late", "orange")]
     return ColumnWidget(
         children=[
             GridWidget(
                 breakpoints=Breakpoints(default=1, md=2, lg=3),
                 children=[
                     ChartWidget("Loans", "bar", loans, height=220, options={"xaxis": {"categories": months}}),
-                    ChartWidget("By month", "line", loans, height=220, options={"xaxis": {"categories": months}}),
+                    ChartWidget(
+                        "By month",
+                        "line",
+                        loans,
+                        height=220,
+                        options={"xaxis": {"categories": months, "title": {"text": "Month"}}},
+                    ),
                     ChartWidget("Genres", "donut", shares, height=220, options={"labels": ["Novel", "Essay", "Poem"]}),
                 ],
             ),
@@ -160,6 +172,19 @@ def widgets_page(request: Request) -> ColumnWidget:
                 children=[
                     StatWidget("Visitors", visitors, countup=True, link="#", description="This month"),
                     TableWidget("", columns=["Day", "Open"], rows_callback=opening_hours),
+                ]
+            ),
+            CardRowWidget(
+                children=[
+                    StatWidget(
+                        title,
+                        visitors,
+                        description="4 more this week",
+                        color=color,
+                        chart_callback=per_week,
+                        chart_type="area",
+                    )
+                    for title, color in figures
                 ]
             ),
             TextWidget("### A heading\n\nText on a card.\n\n> A quotation", markdown=True, card=True),

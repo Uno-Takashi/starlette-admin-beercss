@@ -150,6 +150,11 @@ def test_the_keyboard_can_skip_the_navigation(goto):
         # Safari only reaches links with the keyboard when the user has turned that on.
         page.locator(".skip-link").focus()
     expect(page.locator(".skip-link")).to_be_in_viewport()
+    on_top = """link => {
+        const { x, y } = link.getBoundingClientRect();
+        return document.elementFromPoint(x + 5, y + 5) === link;
+    }"""
+    assert page.locator(".skip-link").evaluate(on_top)
     page.keyboard.press("Enter")
     expect(page.locator("#content")).to_be_focused()
 
