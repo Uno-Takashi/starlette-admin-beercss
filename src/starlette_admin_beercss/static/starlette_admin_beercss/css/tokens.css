@@ -62,6 +62,18 @@
     --tblr-warning: var(--warning);
     --tblr-danger: var(--error);
     --tblr-info: var(--info);
+    --tblr-blue: light-dark(#034deb, #aac7ff);
+    --tblr-azure: light-dark(#006398, #8ccdff);
+    --tblr-indigo: light-dark(#4f39f6, #b9c3ff);
+    --tblr-purple: light-dark(#8b00e7, #d5baff);
+    --tblr-pink: light-dark(#ba0060, #ffb1c7);
+    --tblr-red: light-dark(#c00010, #ffb4aa);
+    --tblr-orange: light-dark(#a73a00, #ffb59a);
+    --tblr-yellow: light-dark(#805600, #ffba49);
+    --tblr-lime: light-dark(#3f6a00, #90db3b);
+    --tblr-green: light-dark(#006e2d, #4be176);
+    --tblr-teal: light-dark(#006a61, #55dbcb);
+    --tblr-cyan: light-dark(#006780, #51d5fd);
 
     --tblr-font-weight-medium: 500;
     --tblr-font-weight-bold: 500;

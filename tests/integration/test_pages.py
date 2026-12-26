@@ -42,7 +42,7 @@ def test_the_files_of_a_page(client, path):
     assert not [file for file in files if client.get(file).status_code != 200]
     names = [file.partition("/static/")[2].partition("?")[0] for file in files]
     # The order of the links is the order of the cascade layers.
-    ours = ["vendor/beercss.min", "tokens", "tabler-compat", "shell", "parts", "fields", "vendor/symbols.min"]
+    ours = ["vendor/beercss.min", "tokens", "tabler-compat", "colors", "shell", "parts", "fields", "vendor/symbols.min"]
     ours += ["widgets-compat", "widgets"]
     links = re.findall(r"/static/starlette_admin_beercss/css/(.+?)\.css\?v=(.+?)\"", html)
     assert links == [(name, __version__) for name in ours]

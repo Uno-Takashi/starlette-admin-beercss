@@ -8,7 +8,7 @@ import pytest
 import starlette_admin_beercss
 
 CSS = Path(starlette_admin_beercss.__file__).parent / "static/starlette_admin_beercss/css"
-SHARED = ["tabler-compat.css", "widgets-compat.css"]
+SHARED = ["tabler-compat.css", "colors.css", "widgets-compat.css"]
 
 
 def read(name: str) -> str:
@@ -38,7 +38,16 @@ def test_no_colour_is_written_down(name):
 
 def test_the_order_of_the_layers():
     """The first time that a page names a layer decides about its place."""
-    files = ["vendor/beercss.min", "tokens", "tabler-compat", "shell", "parts", "fields", "vendor/symbols.min"]
+    files = [
+        "vendor/beercss.min",
+        "tokens",
+        "tabler-compat",
+        "colors",
+        "shell",
+        "parts",
+        "fields",
+        "vendor/symbols.min",
+    ]
     css = "".join(read(f"{name}.css") for name in files)
     names = [name.strip() for group in re.findall(r"@layer ([\w,. -]+)[{;]", css) for name in group.split(",")]
     order = ["theme", "compat", "compat-utilities", "admin"]
@@ -46,7 +55,8 @@ def test_the_order_of_the_layers():
 
 
 @pytest.mark.parametrize(
-    ("name", "layer"), [("tabler-compat", "compat"), ("shell", "admin"), ("parts", "admin"), ("fields", "admin")]
+    ("name", "layer"),
+    [("tabler-compat", "compat"), ("shell", "admin"), ("parts", "admin"), ("fields", "admin")],
 )
 def test_the_layers(name, layer):
     """The stylesheet of an application is in no layer, so it wins without `!important`."""

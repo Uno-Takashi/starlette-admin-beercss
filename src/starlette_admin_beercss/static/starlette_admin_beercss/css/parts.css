@@ -31,13 +31,31 @@
   .btn-success {
     --_text: var(--on-success);
   }
+  .btn-info {
+    --_text: var(--on-info);
+  }
+  .btn-warning {
+    --_text: var(--on-warning);
+  }
   .btn-danger {
     --_text: var(--on-error);
+  }
+  .btn-outline-secondary {
+    --_text: var(--on-surface-variant);
+  }
+  .btn-outline-success {
+    --_text: var(--success);
+  }
+  .btn-outline-info {
+    --_text: var(--info);
+  }
+  .btn-outline-warning {
+    --_text: var(--warning);
   }
   :is(.btn-outline-danger, .btn-ghost-danger) {
     --_text: var(--error);
   }
-  .btn-outline-danger {
+  [class*="btn-outline-"] {
     --_line: var(--outline-variant);
   }
   .btn.btn-link {
@@ -233,6 +251,11 @@
       padding-inline-end: 1.25rem;
     }
   }
+  /* Words that a search has found */
+  mark {
+    color: inherit;
+    background-color: color-mix(in srgb, var(--warning) 30%, transparent);
+  }
   /* Links in a table look like text until the pointer is on them. */
   td a:not(.btn, .dropdown-item, .badge) {
     color: var(--on-surface);
@@ -297,9 +320,6 @@
     &.active > .page-link {
       color: var(--on-secondary-container);
       background-color: var(--secondary-container);
-    }
-    &.disabled > .page-link {
-      opacity: 0.5;
     }
   }
   .breadcrumb-item + .breadcrumb-item::before {

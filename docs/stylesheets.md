@@ -19,6 +19,7 @@ have a style. A test finds new ones.
 | `vendor/symbols.min.css` | The names of the icons | `theme` |
 | `tokens.css` | Beer CSS's tokens under the names of Tabler; buttons and fields as the browser draws them | `theme` |
 | `tabler-compat.css` | The class names of Tabler and Bootstrap that starlette-admin uses | `compat`, `compat-utilities` |
+| `colors.css` | The names of colours and buttons that the documentation of starlette-admin offers for widgets and actions | `compat`, `compat-utilities` |
 | `shell.css` | The top bar, the navigation, the login and the error page | `admin` |
 | `parts.css` | Buttons, cards, tables, menus, dialogs, messages in Material Design | `admin` |
 | `fields.css` | Outlined text fields, checkboxes, switches | `admin` |
