@@ -18,15 +18,16 @@ have a style. A test finds new ones.
 | `vendor/beercss.min.css` | Beer CSS, with a reset that leaves ordinary HTML alone | `beercss.*` |
 | `vendor/symbols.min.css` | The names of the icons | `theme` |
 | `tokens.css` | Beer CSS's tokens under the names of Tabler; buttons and fields as the browser draws them | `theme` |
-| `tabler-compat.css` | The class names of Tabler and Bootstrap that starlette-admin uses | `compat` |
+| `tabler-compat.css` | The class names of Tabler and Bootstrap that starlette-admin uses | `compat`, `compat-utilities` |
 | `shell.css` | The top bar, the navigation, the login and the error page | `admin` |
 | `parts.css` | Buttons, cards, tables, menus, dialogs, messages in Material Design | `admin` |
 | `fields.css` | Outlined text fields, checkboxes, switches | `admin` |
 | `widgets-compat.css` | Select2, flatpickr, the JSON viewer and editor, ApexCharts, TinyMCE | none |
 | `widgets.css` | What Material Design changes in them | none |
 
-From weak to strong the layers are `beercss`, `theme`, `compat`, `admin`. The stylesheets of the widgets are in no
-layer, so the rules for them are in none either and come last.
+From weak to strong the layers are `beercss`, `theme`, `compat`, `compat-utilities`, `admin`. The utilities, such as
+`p-0`, win over a component. The stylesheets of the widgets are in no layer, so the rules for them are in none either and
+come last.
 
 The colours of the options are a `<style>` in the page, after these files. Without options there is none.
 

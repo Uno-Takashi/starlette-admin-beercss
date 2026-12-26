@@ -22,8 +22,8 @@ def test_only_tokens_of_tabler_are_read(name):
     assert not {token for token in used if not token.startswith(("--tblr-", "--_"))}
 
 
-def test_every_token_is_defined():
-    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)", read(name))}
+def test_every_token_without_a_fallback_is_defined():
+    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)\s*\)", read(name))}
     assert used - set(re.findall(r"(--tblr-[\w-]+)\s*:", read("tokens.css"))) == set()
 
 
@@ -33,6 +33,15 @@ def test_no_colour_is_written_down(name):
     colour = r"#[0-9a-f]{3,8}\b(?![^{]*\{)|\b(?:rgb|hsl|oklch)a?\((?!0 0 0 /|from var).*?\)"
     colours = re.findall(colour, read(name), re.IGNORECASE)
     assert colours == []
+
+
+def test_the_order_of_the_layers():
+    """The first time that a page names a layer decides about its place."""
+    files = ["vendor/beercss.min", "tokens", "tabler-compat", "shell", "parts", "fields", "vendor/symbols.min"]
+    css = "".join(read(f"{name}.css") for name in files)
+    names = [name.strip() for group in re.findall(r"@layer ([\w,. -]+)[{;]", css) for name in group.split(",")]
+    order = ["theme", "compat", "compat-utilities", "admin"]
+    assert [name for name in dict.fromkeys(names) if name in order] == order
 
 
 @pytest.mark.parametrize(

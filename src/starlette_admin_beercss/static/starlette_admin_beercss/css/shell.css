@@ -28,8 +28,7 @@
     display: none;
   }
 
-  /* ---- Page: the bar and the drawer have the colour of the page, and the content is a sheet on it. The page scrolls, so
-     that it prints whole. ---- */
+  /* ---- Page: the bar and the drawer have the colour of the page, and the content is a sheet on it ---- */
   .page {
     display: grid;
     grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
@@ -63,7 +62,8 @@
     padding: 0.5rem 1rem;
     background-color: var(--surface-container);
   }
-  @media (width > 768px) {
+  /* Paper has no drawer, so it needs no column for it. */
+  @media screen and (width > 768px) {
     .page:has(> #sidebar) {
       grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
       grid-template-areas: "header header" "left main" "left footer";
@@ -314,6 +314,17 @@
     ::after {
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    :root {
+      color-scheme: light;
+    }
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
     }
   }
 }
