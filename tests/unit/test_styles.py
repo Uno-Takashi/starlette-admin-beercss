@@ -7,7 +7,7 @@ import pytest
 
 import starlette_admin_beercss
 
-CSS = Path(starlette_admin_beercss.__file__).parent / "static/css"
+CSS = Path(starlette_admin_beercss.__file__).parent / "static/starlette_admin_beercss/css"
 SHARED = ["tabler-compat.css", "widgets-compat.css"]
 
 

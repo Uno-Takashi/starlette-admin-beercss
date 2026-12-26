@@ -2,6 +2,13 @@
 
 The versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- The files of the theme are in a folder of their own, `static/starlette_admin_beercss/`. A `css/shell.css` in the
+  `static_dir` of an application does not replace the theme's any more
+
 ## 0.1.0 (2026-12-26)
 
 The first version: starlette-admin 1.0.5 in Material Design 3, for Python 3.11 to 3.14.

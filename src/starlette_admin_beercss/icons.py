@@ -72,4 +72,7 @@ class BeerCssIcons(CoreIcons):
     icons = {**CoreIcons.icons, **{name: f"symbol symbol-{symbol}" for name, symbol in SYMBOLS.items()}}
 
     def css_links(self, request: Request) -> list[str]:
-        return [*super().css_links(request), static_url(request, "css/vendor/symbols.min.css", v=__version__)]
+        return [
+            *super().css_links(request),
+            static_url(request, "starlette_admin_beercss/css/vendor/symbols.min.css", v=__version__),
+        ]

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import starlette_admin_beercss
 
-STATIC = Path(starlette_admin_beercss.__file__).parent / "static"
+STATIC = Path(starlette_admin_beercss.__file__).parent / "static/starlette_admin_beercss"
 STYLES = sorted(STATIC.rglob("*.css"))
 
 
