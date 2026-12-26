@@ -112,6 +112,8 @@
       :root[data-drawer] & {
         visibility: visible;
         translate: none;
+        /* Visible at once: a hidden link cannot take the focus. */
+        transition: translate var(--motion);
       }
     }
     :root[data-drawer] .page::before {
