@@ -17,6 +17,7 @@
           href="{{ static_url(request, 'css/parts.css', v=theme_config.version) }}">
     <link rel="stylesheet"
           href="{{ static_url(request, 'css/fields.css', v=theme_config.version) }}">
+    {% if theme_config.css %}<style>{{ theme_config.css }}</style>{% endif %}
 {% endblock %}
 {# The text has a font of the system, so nothing is loaded from another server. #}
 {% block fonts %}{% endblock %}
