@@ -1,0 +1,245 @@
+/* Form fields as Material's outlined text fields. Beer CSS styles a field inside of its `.field`; core's templates do
+   not write one, so the rules are for Tabler's names. */
+@layer admin {
+  :is(.form-control, .form-select) {
+    min-block-size: var(--control-height);
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-field);
+
+    &:hover:not(:disabled, :focus) {
+      border-color: var(--on-surface);
+    }
+    &:focus {
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    &.is-invalid,
+    &.is-invalid:hover:not(:focus) {
+      border-color: var(--error);
+    }
+    &.is-invalid:focus {
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    &:disabled {
+      color: color-mix(in srgb, var(--on-surface) 60%, transparent);
+      border-color: var(--outline-variant);
+    }
+  }
+  .form-select option {
+    background-color: var(--surface-container);
+  }
+  :is(.form-control-sm, .form-select-sm) {
+    min-block-size: 2.25rem;
+    padding-block: 0.375rem;
+  }
+  .form-select-sm:not([multiple]) {
+    padding-inline-end: 1.75rem;
+  }
+  .input-group {
+    --tblr-border-radius: var(--radius-field);
+  }
+  .input-group-text {
+    background: none;
+  }
+  .input-group > .btn {
+    --_line: var(--outline);
+
+    block-size: auto;
+    border-radius: var(--radius-field);
+  }
+  .input-icon > .form-control {
+    padding-inline-start: 2.5rem;
+  }
+
+  /* ---- The label of a field with a frame is a part of the frame ---- */
+  .mb-3:is(:has(> .form-label), .form-group) {
+    position: relative;
+  }
+  .form-group.row {
+    --_g: 0rem;
+
+    > .col {
+      flex-basis: 100%;
+    }
+  }
+  :is(.form-label, .form-group > .col-form-label):has(
+      + * > :is(.form-control, .form-select, .input-group, .select2-container),
+      + :is(.form-control, .form-select),
+      + * > * > :is(.form-control, .form-select, .input-group, .select2-container)
+    ) {
+    position: absolute;
+    inset-block-start: -0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 3;
+    inline-size: auto;
+    max-inline-size: calc(100% - 1rem);
+    margin: 0;
+    padding: 0 0.25rem;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    color: var(--on-surface-variant);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background-color: var(--tblr-bg-surface);
+
+    .mb-3:focus-within > & {
+      color: var(--primary);
+    }
+    .mb-3:has(> :not(label) .is-invalid) > & {
+      color: var(--error);
+    }
+  }
+  :is(.form-label, .form-group > .col-form-label) {
+    inline-size: 100%;
+    padding-block: 0;
+    margin-block-end: 0.375rem;
+  }
+  :is(.form-hint, .form-text, .invalid-feedback) {
+    font-size: 0.75rem;
+  }
+  :is(.form-control ~ .form-hint, .invalid-feedback) {
+    padding-inline: 0.75rem;
+  }
+
+  /* ---- Space: a label on the line needs more of it ---- */
+  .mb-3:is(:has(> .form-label), .form-group) {
+    margin-block-end: 1.5rem;
+
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+  .flex-column.gap-3:has(> .mb-3) {
+    gap: 1.5rem;
+
+    > .mb-3,
+    > .row .mb-3 {
+      margin-block-end: 0;
+    }
+    > .row {
+      row-gap: 1.5rem;
+    }
+  }
+  .form-fieldset {
+    padding: 1.25rem 1rem;
+  }
+
+  /* ---- Checkboxes, radio buttons and switches ---- */
+  .form-check-input {
+    position: relative;
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-block;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    cursor: pointer;
+    background-color: transparent;
+    border: 2px solid var(--on-surface-variant);
+    border-radius: 2px;
+    transition: background-color var(--speed2), border-color var(--speed2);
+
+    &:is(:checked, :indeterminate) {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    &:checked::after {
+      content: "";
+      position: absolute;
+      inset: 17%;
+      background-color: var(--on-primary);
+      clip-path: polygon(0 53%, 13% 40%, 37% 64%, 87% 14%, 100% 27%, 37% 90%);
+    }
+    &:indeterminate::after {
+      content: "";
+      position: absolute;
+      inset: 40% 15%;
+      background-color: var(--on-primary);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+  .form-check-input[type="radio"] {
+    border-radius: 50%;
+
+    &:checked {
+      background-color: transparent;
+
+      &::after {
+        inset: 20%;
+        background-color: var(--primary);
+        border-radius: 50%;
+        clip-path: none;
+      }
+    }
+  }
+  .form-switch > .form-check-input {
+    inline-size: 2.75rem;
+    block-size: 1.5rem;
+    margin: 0;
+    background: var(--surface-container-highest);
+    border: 2px solid var(--outline);
+    border-radius: 0.75rem;
+
+    &::after {
+      position: absolute;
+      inset: 50% auto auto 0.25rem;
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      margin: 0;
+      background: var(--outline);
+      border-radius: 50%;
+      clip-path: none;
+      translate: 0 -50%;
+      transition: translate var(--speed2), scale var(--speed2);
+    }
+    &:checked {
+      background: var(--primary);
+      border-color: var(--primary);
+
+      &::after {
+        background: var(--on-primary);
+        scale: 1.35;
+        translate: 1.25rem -50%;
+      }
+      &:dir(rtl)::after {
+        translate: -1.25rem -50%;
+      }
+    }
+  }
+
+  /* ---- Files and colours ---- */
+  .mb-3 > .border {
+    border-radius: var(--radius-field);
+  }
+  .form-control[type="file"] {
+    padding: 0.3125rem;
+
+    &::file-selector-button {
+      block-size: 2rem;
+      margin-inline-end: 0.75rem;
+      padding: 0 0.75rem;
+      font-family: inherit;
+      font-weight: 500;
+      color: var(--on-secondary-container);
+      cursor: pointer;
+      background-color: var(--secondary-container);
+      border: 0;
+      border-radius: var(--radius-field);
+    }
+  }
+  .form-control[type="color"] {
+    inline-size: 4rem;
+    padding: 0.375rem;
+  }
+}
