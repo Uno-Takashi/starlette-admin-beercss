@@ -7,7 +7,7 @@ from pathlib import Path
 import nox
 
 nox.options.default_venv_backend = "uv"
-nox.options.sessions = ["lint", "tests", "lowest", "package"]
+nox.options.sessions = ["lint", "tests", "lowest", "package", "sdist"]
 
 PYTHONS = ["3.11", "3.12", "3.13", "3.14"]
 # Without Playwright, those of the browser cannot even be collected.
@@ -39,9 +39,9 @@ def lowest(session: nox.Session) -> None:
     session.run("pytest", WITHOUT_BROWSER, *session.posargs)
 
 
-@nox.session
+@nox.session(venv_backend="none")
 def lint(session: nox.Session) -> None:
-    install_groups(session, "dev")
+    """With the version of ruff in `uv.lock`, as in CI."""
     session.run("ruff", "check", ".")
     session.run("ruff", "format", "--check", ".")
 
@@ -61,6 +61,20 @@ def package(session: nox.Session) -> None:
         [wheel] = map(str, folder.glob("*.whl"))
     session.install(wheel)
     session.run("python", "scripts/check_package.py")
+
+
+@nox.session
+def sdist(session: nox.Session) -> None:
+    """The tests in the unpacked source archive, which has only a part of the repository."""
+    folder = Path(session.create_tmp()) / "dist"
+    shutil.rmtree(folder, ignore_errors=True)
+    session.run("uv", "build", "--quiet", "--sdist", "--out-dir", str(folder), external=True)
+    [archive] = folder.glob("*.tar.gz")
+    shutil.unpack_archive(archive, folder, filter="data")
+    session.chdir(folder / archive.name.removesuffix(".tar.gz"))
+    install_package(session)
+    install_groups(session, "test")
+    session.run("pytest", WITHOUT_BROWSER, *session.posargs)
 
 
 @nox.session

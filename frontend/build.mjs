@@ -17,6 +17,8 @@ const FONT = 'fonts/material-symbols-outlined.woff2';
 const check = process.argv.includes('--check');
 const out = check ? mkdtempSync(join(tmpdir(), 'starlette-admin-beercss-')) : root;
 const written = [];
+// Everything in these folders comes from here.
+const OWN = ['css/vendor', 'fonts'].map((folder) => `${STATIC}/${folder}`);
 
 const read = (...path) => readFileSync(join(...path), 'utf8');
 const write = (path, content) => {
@@ -146,9 +148,12 @@ function buildNotices() {
 }
 
 function failIfStale() {
-  const stale = written.filter(
-    (path) => !existsSync(join(root, path)) || !readFileSync(join(root, path)).equals(readFileSync(join(out, path))),
-  );
+  const present = OWN.flatMap((folder) => readdirSync(join(root, folder)).map((name) => `${folder}/${name}`));
+  const isStale = (path) =>
+    !written.includes(path) ||
+    !existsSync(join(root, path)) ||
+    !readFileSync(join(root, path)).equals(readFileSync(join(out, path)));
+  const stale = [...new Set([...written, ...present])].filter(isStale);
   rmSync(out, { recursive: true, force: true });
   if (stale.length) {
     console.error(`Out of date, run "npm --prefix frontend run build":\n${stale.join('\n')}`);
@@ -156,6 +161,7 @@ function failIfStale() {
   }
 }
 
+if (!check) OWN.forEach((folder) => rmSync(join(root, folder), { recursive: true, force: true }));
 await buildStylesheet();
 const symbols = buildSymbols();
 buildPalettes();
