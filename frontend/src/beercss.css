@@ -1,0 +1,6 @@
+/* Beer CSS from its sources, in Beer CSS's own order. The build puts its parts into two layers. Between its reset and
+   its elements there is a place to correct the reset. The layers after it belong to the stylesheets of the theme. */
+@layer beercss.settings, beercss.adapt, beercss.rest, theme, compat, admin;
+
+@import "../node_modules/beercss/src/cdn/beer.css" layer(beercss);
+@import "./adapt.css" layer(beercss.adapt);

@@ -1,0 +1,26 @@
+/* Beer CSS's reset is made for pages that use nothing but Beer CSS. Core, its widgets and applications write ordinary
+   HTML, so here the reset becomes a little more ordinary. Beer CSS's elements come later and are not affected. */
+
+/* Links in a text break over lines. */
+a {
+  display: inline;
+}
+/* Beer CSS turns a `div` with a field in it into a line. */
+div:not([class]):not(:has(> menu, > .beer-tooltip)) {
+  display: block;
+}
+/* The corners of a box are not those of everything in it. */
+:where(section, header, footer, form, fieldset, div, ul, ol, li, p, details, summary, span, a, table, svg, code) {
+  border-radius: 0;
+}
+/* Beer CSS puts space above these when something is before them. Core's markup has spaces of its own. */
+:where(fieldset, form, h1, h2, h3, h4, h5, h6, nav, ol, ul, p, table, section, aside) {
+  margin-block-start: 0;
+}
+label {
+  font-size: inherit;
+}
+label,
+i {
+  user-select: auto;
+}
