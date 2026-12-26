@@ -20,10 +20,8 @@ applications, in Material Design 3. It is built on [Beer CSS](https://www.beercs
 
 ## Installation
 
-**Not released yet.** Install it from this repository:
-
 ```bash
-pip install git+https://github.com/Uno-Takashi/starlette-admin-beercss
+pip install starlette-admin-beercss
 ```
 
 Give the theme to the admin:
