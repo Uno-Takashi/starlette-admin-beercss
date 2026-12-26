@@ -2,8 +2,9 @@
 
 __version__ = "0.0.0"
 
+from .classes import BeerCssClasses
 from .domain.errors import ThemeError
 from .icons import BeerCssIcons
 from .theme import BeerCssConfig, BeerCssTheme
 
-__all__ = ["BeerCssConfig", "BeerCssIcons", "BeerCssTheme", "ThemeError"]
+__all__ = ["BeerCssClasses", "BeerCssConfig", "BeerCssIcons", "BeerCssTheme", "ThemeError"]
