@@ -9,6 +9,14 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - The files of the theme are in a folder of their own, `static/starlette_admin_beercss/`. A `css/shell.css` in the
   `static_dir` of an application does not replace the theme's any more
 
+### Fixed
+
+- The menu for the colour scheme also works in browsers that refuse to store the choice. It then lasts until the next
+  page
+- The menu shows the colour scheme that was chosen in another window, and a page that the browser kept ("Back") is up
+  to date again
+- On a phone the menu closes with a click on a link, and takes the keyboard focus when it opens, also with animations
+
 ## 0.1.0 (2026-12-26)
 
 The first version: starlette-admin 1.0.5 in Material Design 3, for Python 3.11 to 3.14.
