@@ -72,12 +72,13 @@ def test_the_titles_of_a_dark_chart(goto):
 def test_nothing_lies_over_the_top_bar(goto):
     page = goto("widgets")
     page.set_viewport_size({"width": 1280, "height": 400})
-    tool = page.locator(".apexcharts-toolbar").first
-    expect(tool).to_be_visible()
-    page.evaluate(
-        "tool => scrollBy({ top: tool.getBoundingClientRect().y - 20, behavior: 'instant' })", tool.element_handle()
-    )
-    box = tool.bounding_box()
-    assert 0 < box["y"] < 40
-    on_top = "([x, y]) => document.elementFromPoint(x, y).closest('.apexcharts-canvas') === null"
-    assert page.evaluate(on_top, [box["x"] + box["width"] - 5, box["y"] + 5])
+    # A chart is drawn again when the window gets another size.
+    page.reload()
+    expect(page.locator(".apexcharts-toolbar").first).to_be_visible()
+    behind = """() => {
+        const tool = document.querySelector('.apexcharts-toolbar');
+        scrollBy({ top: tool.getBoundingClientRect().y - 20, behavior: 'instant' });
+        const { right, top } = tool.getBoundingClientRect();
+        return [Math.round(top), document.elementFromPoint(right - 5, top + 5).closest('.apexcharts-canvas') === null];
+    }"""
+    assert page.evaluate(behind) == [20, True]
