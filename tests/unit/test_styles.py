@@ -55,7 +55,7 @@ def test_the_order_of_the_layers():
 
 @pytest.mark.parametrize(
     ("name", "layer"),
-    [("tabler-compat", "colors", "compat"), ("shell", "admin"), ("parts", "admin"), ("fields", "admin")],
+    [("tabler-compat", "compat"), ("shell", "admin"), ("parts", "admin"), ("fields", "admin")],
 )
 def test_the_layers(name, layer):
     """The stylesheet of an application is in no layer, so it wins without `!important`."""
