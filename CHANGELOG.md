@@ -1,5 +1,13 @@
 # Changelog
 
+The versions follow [Semantic Versioning](https://semver.org/).
+
 ## Unreleased
 
-- The first version.
+The first version: starlette-admin 1.0.5 in Material Design 3, for Python 3.11 to 3.14.
+
+- `BeerCssTheme` for `Admin(theme=...)`, with a navigation that folds, a drawer on phones, and a login page
+- Light and dark, from the system or chosen by the user
+- Colours from one accent, by name or as a CSS colour; corners and single tokens as options
+- Every form field as an outlined text field, with Select2, flatpickr, TinyMCE and the JSON editor
+- Material Symbols for starlette-admin and for own views
