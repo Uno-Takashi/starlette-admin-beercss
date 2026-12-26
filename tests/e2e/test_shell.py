@@ -112,6 +112,8 @@ def test_the_text_of_an_editor_has_the_colours_of_the_page(goto, scheme):
     expect(page.locator("html")).to_have_attribute("data-bs-theme", scheme)
     page.wait_for_function("""() => {
         const area = document.querySelector('.tox-edit-area');
-        const { color } = getComputedStyle(area.querySelector('iframe').contentDocument.body);
-        return color === getComputedStyle(area).color;
+        const text = area.querySelector('iframe').contentDocument.body;
+        const link = getComputedStyle(document.documentElement).getPropertyValue('--tblr-primary');
+        return getComputedStyle(text).color === getComputedStyle(area).color
+            && getComputedStyle(text.querySelector('a')).color === link;
     }""")
