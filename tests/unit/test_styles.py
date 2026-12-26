@@ -35,7 +35,9 @@ def test_no_colour_is_written_down(name):
     assert colours == []
 
 
-@pytest.mark.parametrize(("name", "layer"), [("tabler-compat", "compat"), ("shell", "admin"), ("parts", "admin")])
+@pytest.mark.parametrize(
+    ("name", "layer"), [("tabler-compat", "compat"), ("shell", "admin"), ("parts", "admin"), ("fields", "admin")]
+)
 def test_the_layers(name, layer):
     """The stylesheet of an application is in no layer, so it wins without `!important`."""
     assert re.match(rf"\s*@layer {layer} {{", read(f"{name}.css"))
