@@ -78,17 +78,27 @@
 // The text in TinyMCE is a page of its own, out of reach of the stylesheets: it gets the colours of its frame.
 addEventListener('DOMContentLoaded', () => {
   if (!window.tinymce) return;
-  const paint = (editor) => {
-    // A new element has the new colours at once. The frame itself may still be in a transition.
-    const area = editor.getContainer().querySelector('.tox-edit-area');
+  // A new element has the new colours at once. The frame itself may still be in a transition.
+  const coloursOf = (area, own = '') => {
     const sample = area.cloneNode();
+    sample.style.color = own;
     area.after(sample);
     const { color, backgroundColor } = getComputedStyle(sample);
-    Object.assign(editor.getBody().style, { color, backgroundColor });
-    editor.getDoc().documentElement.style.colorScheme = document.documentElement.dataset.bsTheme;
     sample.remove();
+    return { color, backgroundColor };
   };
-  const watch = (editor) => (editor.initialized ? paint(editor) : editor.on('init', () => paint(editor)));
+  const paint = (editor) => {
+    const area = editor.getContainer().querySelector('.tox-edit-area');
+    const text = editor.getBody().style;
+    Object.assign(text, coloursOf(area));
+    text.setProperty('--link', coloursOf(area, 'var(--primary)').color);
+    editor.getDoc().documentElement.style.colorScheme = document.documentElement.dataset.bsTheme;
+  };
+  const start = (editor) => {
+    editor.dom.addStyle('body a { color: var(--link); }');
+    paint(editor);
+  };
+  const watch = (editor) => (editor.initialized ? start(editor) : editor.on('init', () => start(editor)));
   tinymce.get().forEach(watch);
   tinymce.on('AddEditor', ({ editor }) => watch(editor));
   const repaint = () => tinymce.get().filter((editor) => editor.initialized).forEach(paint);
