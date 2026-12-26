@@ -2,8 +2,8 @@
 
     uv run python scripts/screenshot.py OUT [--only list,edit] [--browser webkit] [--axe] [--theme core]
 
-`--theme core` takes the same pictures of starlette-admin's own theme. `--axe` compares with it: it lists what axe finds
-here and not there.
+`--theme core` takes the same pictures of starlette-admin's own theme. `--axe` compares with it: it lists the rules that
+more elements break here than there. ACCENT, BASE and RADIUS in the environment set the options of the theme.
 """
 
 import argparse
@@ -46,9 +46,7 @@ def build_app(theme: str):
     from app import build_app
     from starlette_admin.theme import DefaultTheme
 
-    from starlette_admin_beercss import BeerCssTheme
-
-    return build_app(DefaultTheme() if theme == "core" else BeerCssTheme())
+    return build_app(DefaultTheme() if theme == "core" else None)
 
 
 @contextmanager

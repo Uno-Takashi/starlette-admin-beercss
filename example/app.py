@@ -1,6 +1,7 @@
 """Runnable demo of the theme.
 
 uv run python example/app.py            # http://localhost:8000/admin/, user "admin", password "admin"
+ACCENT=teal BASE=slate RADIUS=0.25rem uv run python example/app.py
 """
 
 from __future__ import annotations
@@ -282,6 +283,10 @@ async def dashboard(request: Request) -> ColumnWidget:
     )
 
 
+def theme_from_environment() -> BeerCssTheme:
+    return BeerCssTheme(**{name: os.environ.get(name.upper()) for name in ("accent", "base", "radius")})
+
+
 def build_app(theme: BaseTheme | None = None, templates_dir: str = "templates") -> Starlette:
     add_demo_data()
     app = Starlette(routes=[Route("/", lambda request: RedirectResponse("/admin/"))])
@@ -289,7 +294,7 @@ def build_app(theme: BaseTheme | None = None, templates_dir: str = "templates") 
         engine,
         title="Beer Library",
         secret_key="only-for-this-demo",
-        theme=theme or BeerCssTheme(),
+        theme=theme or theme_from_environment(),
         templates_dir=templates_dir,
         i18n_config=I18nConfig(language_switcher=LANGUAGES),
         timezone_config=TimezoneConfig(timezone_switcher=["UTC", "Europe/Berlin", "Asia/Tokyo", "America/New_York"]),
