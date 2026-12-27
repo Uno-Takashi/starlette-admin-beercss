@@ -17,9 +17,9 @@ have a style. A test finds new ones.
 |---|---|---|
 | `vendor/beercss.min.css` | Beer CSS, with a reset that leaves ordinary HTML alone | `beercss.*` |
 | `vendor/symbols.min.css` | The names of the icons | `theme` |
-| `tokens.css` | Beer CSS's tokens under the names of Tabler; buttons and fields as the browser draws them | `theme` |
+| `tokens.css` | Beer CSS's tokens under the names of Tabler; fields as the browser draws them | `theme` |
 | `tabler-compat.css` | The class names of Tabler and Bootstrap that starlette-admin uses | `compat`, `compat-utilities` |
-| `colors.css` | The names of colours and buttons that the documentation of starlette-admin offers for widgets and actions | `compat`, `compat-utilities` |
+| `colors.css` | More names of colours: those that starlette-admin offers for widgets and actions, and badges for own pages | `compat`, `compat-utilities` |
 | `shell.css` | The top bar, the navigation, the login and the error page | `admin` |
 | `parts.css` | Buttons, cards, tables, menus, dialogs, messages in Material Design | `admin` |
 | `fields.css` | Outlined text fields, checkboxes, switches | `admin` |
@@ -39,7 +39,7 @@ Beer CSS styles elements, not only classes: a `<button>` is a filled pill, and a
 
 - `frontend/src/beercss.css` puts Beer CSS into cascade layers when it is built, so that every other rule wins.
 - `frontend/src/adapt.css` takes back what the reset does to links, lists and boxes.
-- `tokens.css` gives buttons and fields the style of the browser again. From there on, `tabler-compat.css` and
-  `parts.css` style those with a class.
+- `tokens.css` gives fields, and the buttons of dialogs, menus and widgets, the style of the browser again. From there
+  on, `tabler-compat.css` and `parts.css` style those with a class.
 
 The label of a field moves onto its frame with `:has()`: only labels that belong to a field with a frame do.
