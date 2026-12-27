@@ -151,7 +151,14 @@ def test_the_top_bar_stays_when_the_page_scrolls(goto):
     [
         (
             "book/list",
-            ["[data-sidebar-toggle]", "#sidebar a", "tbody input", "tbody [data-bs-toggle=dropdown]", ".page-link"],
+            [
+                "[data-sidebar-toggle]",
+                ".brand",
+                "#sidebar a",
+                "tbody input",
+                "tbody [data-bs-toggle=dropdown]",
+                ".page-link",
+            ],
         ),
         ("book/create", ["#title", "#in_stock", ".select2-selection", ".btn-primary"]),
     ],
@@ -254,6 +261,9 @@ def test_the_drawer_takes_the_focus(goto):
     page.set_viewport_size({"width": 390, "height": 800})
     page.reload()
     page.get_by_role("button", name="Toggle navigation").click()
+    expect(page.locator("#sidebar :focus")).to_be_in_viewport()
+    # The page behind it cannot be reached.
+    page.locator("main a").first.focus()
     expect(page.locator("#sidebar :focus")).to_be_in_viewport()
 
 
