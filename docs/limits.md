@@ -27,7 +27,7 @@ These are the same with its own theme:
 
 - TinyMCE is loaded from cdn.jsdelivr.net, when a page has such a field.
 - axe finds faults in the markup of lists, forms and widgets, such as fields of Select2 and flatpickr without a name.
-  A check makes sure that the theme adds none.
+  The tests make sure that the theme adds none.
 - The numbers on the bars of a narrow chart overlap.
 
 Browsers older than those in [Installation](installation.md#requirements) are not supported.

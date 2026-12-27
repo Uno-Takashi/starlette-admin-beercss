@@ -1,5 +1,6 @@
 """The example has every template of core, so the pictures and the browser tests see all of them."""
 
+import re
 from pathlib import Path
 
 import jinja2
@@ -8,7 +9,11 @@ import starlette_admin
 from app import build_app
 from starlette.testclient import TestClient
 
+import starlette_admin_beercss
+
+ROOT = Path(__file__).parents[2]
 TEMPLATES = Path(starlette_admin.__file__).parent / "templates"
+STATIC = Path(starlette_admin_beercss.__file__).parent / "static"
 FORMS = ("create", "edit?pk=1", "detail?pk=1")
 PAGES = [
     "",
@@ -49,3 +54,12 @@ def test_every_template_of_core_is_in_the_example(client: TestClient, rendered: 
         assert client.get(page).status_code == (404 if page == "missing" else 200), page
     every = {path.relative_to(TEMPLATES).as_posix() for path in TEMPLATES.rglob("*.html")}
     assert every - rendered == set()
+
+
+def test_every_icon_is_drawn() -> None:
+    """One without a drawing is an empty place, and nothing reports it."""
+    texts = [*ROOT.glob("example/*.py"), ROOT / "README.md", *ROOT.glob("docs/*.md")]
+    used = re.findall(r"symbol symbol-([a-z]\w*)", "".join(file.read_text("utf-8") for file in texts))
+    drawn = re.findall(r"\.symbol-(\w+)\{--symbol:", "".join(file.read_text("utf-8") for file in STATIC.rglob("*.css")))
+    assert used
+    assert set(used) - set(drawn) == set()

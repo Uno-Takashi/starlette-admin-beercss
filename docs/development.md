@@ -45,13 +45,21 @@ searching in a list need a server. CI publishes the same folder on
 | `uv run nox` | Every supported Python, the lowest versions, the wheel and the source archive |
 | `uv run nox -s package` | The wheel with nothing but starlette-admin |
 | `uv run nox -s sdist` | The tests in the unpacked source archive |
-| `uv run nox -s e2e` | The browser tests and all pictures in Chromium, Firefox and WebKit |
+| `uv run nox -s e2e` | The browser tests in Chromium, Firefox and WebKit |
 | `uv run nox -s "e2e(browser='firefox')"` | The same in one of them |
 | `uv run ruff check . && uv run ruff format --check .` | Style |
 
-The browsers use four processes. More make Firefox run into timeouts.
+The browser tests go through about 40 states of the pages, named in `scripts/states.py`, light and dark, and the important
+ones also on a phone. Each fails when a script reports an error, when the page is wider than its window, when something
+covers a control, when a surface has the other colour scheme, and when [axe](https://github.com/dequelabs/axe-core) finds
+a fault that starlette-admin's own theme does not have.
 
-CI runs the same on Linux, with a job for each browser. When one fails, its pictures are attached to the run.
+TinyMCE comes from cdn.jsdelivr.net. Only the tests of the editor load it, and they are skipped when that server does not
+answer.
+
+More than four Firefoxes at once time out.
+
+CI runs the same on Linux, with a job for each browser.
 
 CI also looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check
 before a push, run it outside the container:
@@ -64,16 +72,11 @@ docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo -
 
 ```bash
 uv run python scripts/screenshot.py artifacts/after --only list,edit
-uv run python scripts/screenshot.py artifacts/after --axe
 ACCENT=rose uv run python scripts/screenshot.py artifacts/rose
 uv run python scripts/screenshot.py artifacts/core --theme core    # Tabler, to compare
 ```
 
-`scripts/states.py` names 38 states: the pages, and what opens on them. Each is taken in light and dark mode, the
-important ones also on a phone. The script fails when a page reports an error in the console, when a state cannot be
-reached, and when a page is wider than its window. With `--axe` it also takes the pictures of the theme of
-starlette-admin, and fails when a rule of [axe](https://github.com/dequelabs/axe-core) is broken more often here than
-there.
+The script takes the states of the browser tests, and fails when a page has a problem.
 
 If a change alters the look, look at the pictures, and add them to the pull request as an artifact:
 `gh pr-artifact publish`.
