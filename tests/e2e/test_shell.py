@@ -96,15 +96,25 @@ def test_a_fixed_colour_scheme(goto, theme, system):
     assert (page.evaluate(background) < 128) == (theme.config.color_scheme == "dark")
 
 
-@pytest.mark.parametrize(
-    "theme",
-    [BeerCssTheme(accent="#123456", radius="0.75rem", tokens={"light": {"surface-container-low": "#fedcba"}})],
-    ids=["options"],
+OPTIONS = BeerCssTheme(
+    accent="#123456",
+    radius="0.75rem",
+    tokens={"light": {"surface-container-low": "#fedcba"}, "dark": {"surface-container-low": "#654321"}},
 )
-def test_options_change_the_page(goto, theme):
-    page = goto("book/create")
-    expect(page.locator(".btn-primary").first).to_have_css("background-color", "rgb(62, 97, 134)")
-    expect(page.locator("main .card").first).to_have_css("background-color", "rgb(254, 220, 186)")
+
+
+@pytest.mark.parametrize("theme", [OPTIONS], ids=["options"])
+@pytest.mark.parametrize(
+    ("scheme", "accent", "card"),
+    [
+        ("light", r"rgb\(62, 97, 134\)", "rgb(254, 220, 186)"),
+        ("dark", r"rgb\(164, 202, 244\)", "rgb(101, 67, 33)"),
+    ],
+)
+def test_options_change_the_page(goto, theme, scheme, accent, card):
+    page = goto("book/create", scheme)
+    expect(page.locator(".btn-primary").first).to_have_css("background-color", re.compile(accent))
+    expect(page.locator("main .card").first).to_have_css("background-color", card)
     expect(page.locator("main .card").first).to_have_css("border-radius", "12px")
 
 

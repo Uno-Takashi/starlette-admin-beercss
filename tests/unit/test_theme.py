@@ -89,6 +89,46 @@ def test_accent_gives_the_whole_scheme():
     assert abs(colour(theme.light["primary"]).hue - colour(PALETTES["blue"]["600"]).hue) < 3
 
 
+# Token, light, dark. Some tones of this red are outside of sRGB, so they are less colourful.
+RED = """
+primary #be0037 #ffb3b4
+on-primary #ffffff #680019
+primary-container #ffdada #920028
+on-primary-container #41000c #ffdada
+inverse-primary #ffb3b4 #be0037
+secondary #864f51 #f6b6b8
+on-secondary #ffffff #522124
+secondary-container #ffdada #6c373a
+on-secondary-container #390a10 #ffdada
+tertiary #7f5700 #f0be71
+on-tertiary #ffffff #432c00
+tertiary-container #ffdeac #604100
+on-tertiary-container #291800 #ffdeac
+background #fff8f8 #181212
+on-background #201a1a #e9e0e0
+surface #fff8f8 #181212
+on-surface #201a1a #e9e0e0
+surface-dim #e1d8d8 #181212
+surface-bright #fff8f8 #3f3737
+surface-container-lowest #ffffff #130d0d
+surface-container-low #fbf1f1 #201a1a
+surface-container #f5ecec #241e1e
+surface-container-high #efe6e6 #2f2828
+surface-container-highest #e9e0e0 #3a3333
+inverse-surface #362f2f #e9e0e0
+inverse-on-surface #f8efef #362f2f
+surface-variant #f0dede #524343
+on-surface-variant #524343 #d4c2c2
+outline #837373 #9d8d8d
+outline-variant #d4c2c2 #524343
+"""
+
+
+def test_an_update_does_not_change_the_colours_of_an_application():
+    theme = build_theme(accent="#e11d48")
+    assert [f"{token} {theme.light[token]} {theme.dark[token]}" for token in theme.light] == RED.split("\n")[1:-1]
+
+
 def test_base_sets_the_surfaces_only():
     theme = build_theme(base="slate")
     assert "surface" in theme.light
@@ -152,9 +192,19 @@ def test_mistakes_are_reported(options, message):
     ("same", "expected"),
     [
         # Red, green and blue of sRGB, with the contrast that WCAG gives them on white
-        (["#ff0000", "#f00", "rgb(255, 0, 0)", "hsl(0 100% 50%)", "oklch(62.8% 0.2577 29.23)"], 4.0),
+        (
+            [
+                "#ff0000",
+                "#f00",
+                "rgb(255, 0, 0)",
+                "hsl(0 100% 50%)",
+                "oklch(62.8% 0.2577 29.23)",
+                "oklch(0.628 64.4% 29.23deg)",
+            ],
+            4.0,
+        ),
         (["#00ff00", "#0F0", "rgb(0 255 0)", "hsl(120deg, 100%, 50%)", "oklch(86.64% 0.2948 142.5)"], 1.37),
-        (["#0000ff", "#00f", "hsl(240 100% 50%)", "oklch(45.2% 0.3132 264.05)"], 8.59),
+        (["#0000ff", "#00f", "hsl(240 100% 50%)", "oklch(0.452 78.3% 264.05deg)"], 8.59),
         (["#000", "oklch(0 0 none)"], 21),
     ],
 )
