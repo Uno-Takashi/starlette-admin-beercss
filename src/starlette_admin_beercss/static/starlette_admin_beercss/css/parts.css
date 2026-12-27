@@ -260,6 +260,11 @@
     color: inherit;
     background-color: color-mix(in srgb, var(--warning) 30%, transparent);
   }
+  /* An inline link has no box to draw the focus around when a block is in it. */
+  a:has(> img.d-block) {
+    display: block;
+    inline-size: fit-content;
+  }
   /* Links in a table look like text until the pointer is on them. */
   td a:not(.btn, .dropdown-item, .badge) {
     color: var(--on-surface);
