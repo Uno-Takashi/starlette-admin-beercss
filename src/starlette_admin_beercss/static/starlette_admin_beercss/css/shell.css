@@ -264,6 +264,7 @@
     :is(.nav-tabs .nav-link.nav-link.active, .page-item.active > .page-link.page-link) {
       color: HighlightText;
       background-color: Highlight;
+      outline-color: Highlight;
       forced-color-adjust: none;
     }
     :is(.dropdown-menu, .modal-content, .popover, .inline-edit-popover, .select2-dropdown, .flatpickr-calendar) {
