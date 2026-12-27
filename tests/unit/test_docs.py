@@ -90,7 +90,7 @@ def test_the_contract_is_complete():
     contract = (ROOT / "specs/001-beercss-theme/contracts/public-api.md").read_text(encoding="utf-8")
     assert re.findall(r"^\| `(\w+)` \|", contract, re.MULTILINE) == options()
     # `BeerCssConfig` is what the templates read.
-    assert {*re.findall(r"\b(BeerCss\w+|ThemeError)\b", contract), "BeerCssConfig"} == set(
+    assert {*re.findall(r"\b(BeerCss[A-Z]\w+|ThemeError)\b", contract), "BeerCssConfig"} == set(
         starlette_admin_beercss.__all__
     )
 

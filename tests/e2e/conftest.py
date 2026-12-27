@@ -82,7 +82,7 @@ def watched(browser: Browser, server: str):
     page.on("console", lambda message: is_problem(message) and problems.append(message.text))
     page.on("response", lambda answer: is_missing(answer) and problems.append(f"{answer.status} {answer.url}"))
     page.set_default_timeout(PATIENCE)
-    # The first page of a fresh Firefox takes 3 seconds, 10 with four of them, and more on a busy computer.
+    # The first page of a fresh Firefox takes much longer than the others.
     page.set_default_navigation_timeout(3 * PATIENCE)
     yield page
     # Closing a page that still loads leaves its scripts without the files they need.
