@@ -131,7 +131,8 @@ def test_an_update_does_not_change_the_colours_of_an_application():
 
 def test_base_sets_the_surfaces_only():
     theme = build_theme(base="slate")
-    assert "surface" in theme.light
+    # A pale colour gives a paler tint than a strong one.
+    assert (theme.light["surface"], theme.light["outline"]) == ("#f8f9fc", "#74777b")
     assert "primary" not in theme.light
     both = build_theme(base="slate", accent="red")
     assert both.light["surface"] == theme.light["surface"]
@@ -158,8 +159,9 @@ def test_a_tone_has_the_same_luminance_for_every_hue(level):
 
 
 def test_stylesheet():
-    css = render_css(build_theme(tokens={"light": {"primary": "#111111"}, "dark": {"primary": "#eeeeee"}}, radius="0"))
-    assert css == ":root{--radius:0px;}:root:not(.dark){--primary:#111111;}:root.dark{--primary:#eeeeee;}"
+    tokens = {"light": {"primary": "#111111", "card": "#fff"}, "dark": {"primary": "#eeeeee"}}
+    css = render_css(build_theme(tokens=tokens, radius="0"))
+    assert css == ":root{--radius:0px;}:root:not(.dark){--primary:#111111;--card:#fff;}:root.dark{--primary:#eeeeee;}"
 
 
 @pytest.mark.parametrize(
