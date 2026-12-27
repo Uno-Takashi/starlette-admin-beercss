@@ -361,7 +361,7 @@
     border-radius: 0.5rem;
   }
   /* White is for a badge in a colour of the application. A name such as `bg-red` has none here. */
-  .badge:is(:not(.text-white), [class*="bg-"]) {
+  .badge:where(:not(.text-white), [class*="bg-"]) {
     color: var(--on-surface-variant);
   }
   :is(.alert-success, .bg-success, .text-bg-success) {

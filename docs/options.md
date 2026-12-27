@@ -47,9 +47,9 @@ The tokens are the CSS variables of Beer CSS, without the two dashes: `primary`,
 `on-success-container`, `warning`, `on-warning`, `warning-container`, `on-warning-container`, `info`, `on-info`,
 `info-container` and `on-info-container`.
 
-A value is a colour with a name such as `teal`, a hexadecimal one, a `var()`, or numbers in `rgb()`, `hsl()`, `hwb()`,
-`lab()`, `lch()`, `oklab()`, `oklch()` or `color()`. Anything else, such as `color-mix()` or `light-dark()`, raises a
-`ThemeError`.
+A value is a colour with a name such as `teal`, a hexadecimal one, a `var()` without a fallback, or numbers in `rgb()`,
+`hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` or `color()`. Anything else, such as `color-mix()` or
+`light-dark()`, raises a `ThemeError`.
 
 In an own stylesheet they are `var(--primary)` and so on. A name that is not in this list raises no error.
 

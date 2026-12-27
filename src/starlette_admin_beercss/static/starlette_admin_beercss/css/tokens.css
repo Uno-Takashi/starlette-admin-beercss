@@ -57,6 +57,7 @@
 
     --tblr-primary: var(--primary);
     --tblr-primary-fg: var(--on-primary);
+    --tblr-white: #fff;
     --tblr-secondary: var(--on-surface-variant);
     --tblr-success: var(--success);
     --tblr-warning: var(--warning);

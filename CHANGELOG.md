@@ -51,6 +51,7 @@ The versions follow [Semantic Versioning](https://semver.org/).
   `text-bg-warning` too. `text-bg-success` and `text-bg-danger`, which mark the rows of an import, were grey
 - The search field and the menu of a line in the JSON editor can be read
 - Undo and Redo of TinyMCE are pale while there is nothing to undo
+- A `badge` of an own page with `text-white` on a background of your own is white
 
 ## 0.1.0 (2026-12-26)
 
