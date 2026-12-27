@@ -46,6 +46,10 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - In a narrow window the page numbers of a list, long buttons of a form and the names of language and time zone in the
   top bar no longer run out of the card or the page. The names are hidden below 1024 px, and a title that is too long
   ends with "…"
+- A `badge` of an own page has a colour with `bg-success`, `bg-info`, `bg-warning`, `bg-danger`, `text-bg-info` and
+  `text-bg-warning` too. `text-bg-success` and `text-bg-danger`, which mark the rows of an import, were grey
+- The search field and the menu of a line in the JSON editor can be read
+- Undo and Redo of TinyMCE are pale while there is nothing to undo
 
 ## 0.1.0 (2026-12-26)
 

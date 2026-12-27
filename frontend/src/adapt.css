@@ -19,6 +19,11 @@ div:not([class]):not(:has(> menu, > .beer-tooltip)) {
 :where(fieldset, form, h1, h2, h3, h4, h5, h6, nav, ol, ul, p, table, section, aside) {
   margin-block-start: 0;
 }
+/* Beer CSS gives a margin to every class with `-margin` in its name, and with it to parts of the JSON editor. The
+   important rule of an earlier layer wins. */
+:is(.jsoneditor-right-margin, .ace_print-margin, .ace_print-margin-layer) {
+  margin: 0 !important;
+}
 label {
   font-size: inherit;
 }
