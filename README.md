@@ -7,7 +7,7 @@
 A theme for [starlette-admin](https://github.com/jowilf/starlette-admin), the admin of Starlette and FastAPI
 applications, in Material Design 3. It is built on [Beer CSS](https://www.beercss.com).
 
-**Works in Chrome, Firefox and Safari.** Every page, field and widget was looked at in the engines of all three.
+**Works in Chrome, Firefox and Safari.** The browser tests run in the engines of all three.
 
 ![A list with a menu for each row](docs/images/list.png)
 

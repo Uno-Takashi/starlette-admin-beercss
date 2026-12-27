@@ -18,7 +18,7 @@ CORE = Path(starlette_admin.__file__).parent
 THEME = Path(starlette_admin_beercss.__file__).parent
 OWN_TEMPLATES = {str(file.relative_to(THEME / "templates")) for file in (THEME / "templates").rglob("*.html")}
 
-# Looked at, and nothing to do: hooks of core's scripts, names that Tabler has no rule for either, and
+# They need no style: hooks of core's scripts, names that Tabler has no rule for either, and
 # the beginnings of names that a template completes.
 KNOWN = frozenset(
     """

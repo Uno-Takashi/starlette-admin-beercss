@@ -31,7 +31,7 @@ src/starlette_admin_beercss/
     css/vendor/, fonts/                # built by frontend/
 frontend/                              # the build (Node.js, development only)
 example/                               # every page, field and widget of core
-scripts/                               # pictures with axe, class names without a style
+scripts/                               # pictures, preview, class names without a style, release
 tests/                                 # pages without a browser; tests/e2e with one
 ```
 

@@ -16,18 +16,20 @@ All options are keywords and optional. Without any, the theme has Beer CSS's own
 
 A value that cannot be used raises `ThemeError`, a `ValueError`.
 
-## Icons
-
-`symbol symbol-NAME` for any name of [Material Symbols](https://fonts.google.com/icons), with underscores as there, and
-`symbol-fill` for the filled form. The classes of Font Awesome that core has keep working.
-
-`BeerCssIcons` and `BeerCssClasses` are the icon set and the class map, for subclasses.
+`BeerCssClasses` and `BeerCssIcons` are the class map and the icon set, for subclasses. `get_class_map()` and `get_icon_set()`
+return them.
 
 ## Templates
 
-The blocks of core's `base.html`, `layout.html` and `login.html`.
+The blocks of core's `base.html`, `layout.html` and `login.html` keep their names and their purpose. A template of an
+application can extend `@theme/base.html`, `@theme/layout.html` and `@theme/login.html`.
+
+## Icons
+
+`symbol symbol-NAME` for any name of [Material Symbols](https://fonts.google.com/icons), with underscores as there, and
+`symbol-fill` for the filled form. The classes of Font Awesome that core brings along keep working.
 
 ## Tokens
 
-The tokens of Beer CSS (`--primary`, `--surface-container`, ...) and those of Tabler that `tokens.css` sets
-(`--tblr-*`).
+The tokens that `docs/options.md` lists, as an option and as variables such as `var(--primary)` in the stylesheet of an
+application. The variables `--tblr-*` and the stylesheets themselves are internal.
