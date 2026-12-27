@@ -26,7 +26,7 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - A page on paper has no empty column for the menu, and a page with the dark scheme prints dark text on white
 - Icons, switches, badges and filled buttons are printed, and icons, checkboxes and switches can be seen in the
   contrast themes of a system ("forced colours")
-- Several `StatWidget`s with charts stay in one row, also after the window became smaller
+- Several `StatWidget`s with charts stay in one row, also after the window became smaller. On a phone two share a row
 - `StatWidget(color=…)` and the classes `text-…` take all colour names of Tabler, such as `azure` and `purple`, and
   `secondary`. `btn-info`, `btn-warning` and the buttons `btn-outline-…` have a style
 - The small chart of a `StatWidget` has the colour of its text in every notation, and follows the colour scheme
@@ -43,6 +43,9 @@ The versions follow [Semantic Versioning](https://semver.org/).
   list and the chosen day of a calendar can be told, and the icons of the JSON editor can be seen. Open menus, dialogs
   and calendars have an edge
 - The link around a picture and the search field of the JSON editor show the keyboard focus
+- In a narrow window the page numbers of a list, long buttons of a form and the names of language and time zone in the
+  top bar no longer run out of the card or the page. The names are hidden below 1024 px, and a title that is too long
+  ends with "…"
 
 ## 0.1.0 (2026-12-26)
 

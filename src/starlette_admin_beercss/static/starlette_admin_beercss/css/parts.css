@@ -240,8 +240,18 @@
       border-width: 0;
     }
   }
-  /* On a phone the name of an attribute is above its value. */
   @media (width < 768px) {
+    .row-cards > .col {
+      min-inline-size: 10rem;
+    }
+    /* A name that is longer than the window goes on in a second line. */
+    .card-footer .btn-list > .btn {
+      block-size: auto;
+      min-block-size: 2.5rem;
+      max-inline-size: 100%;
+      white-space: normal;
+    }
+    /* The name of an attribute is above its value. */
     .table-mobile-md td:first-child:not(:last-child) {
       padding-block-end: 0;
       border-width: 0;
