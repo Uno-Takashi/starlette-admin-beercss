@@ -38,6 +38,7 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - With reduced motion the menu on a phone appears at once
 - The menus and dialogs of TinyMCE and of the JSON editor have the colours of the page
 - The button that closes a dialog or a message shows the keyboard focus
+- The current entry of the menu can be told in the contrast themes of a system
 
 ## 0.1.0 (2026-12-26)
 
