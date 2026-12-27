@@ -18,7 +18,7 @@ Channels = tuple[float, float, float]
 _HEX = re.compile(r"#([0-9a-f]{3}|[0-9a-f]{6})\Z", re.IGNORECASE)
 _RGB = re.compile(r"(?:rgb\(\s*)?(\d{1,3})[ ,]+(\d{1,3})[ ,]+(\d{1,3})\s*\)?\Z")
 _HSL = re.compile(r"hsl\(\s*(\d*\.?\d+)(?:deg)?[\s,]+(\d*\.?\d+)%[\s,]+(\d*\.?\d+)%\s*\)\Z")
-_OKLCH = re.compile(r"oklch\(\s*([\d.]+)(%?)\s+([\d.]+)(%?)\s+([\d.]+)(?:deg)?\s*\)\Z")
+_OKLCH = re.compile(r"oklch\(\s*(\d*\.?\d+)(%?)\s+(\d*\.?\d+)(%?)\s+(\d*\.?\d+)(?:deg)?\s*\)\Z")
 
 # Token: palette, tone in the light scheme, tone in the dark one
 _ROLES = {
@@ -80,9 +80,9 @@ def _from_oklch(lightness: float, chroma: float, hue: float) -> Channels:
 
 
 def _to_colour(red: float, green: float, blue: float) -> Colour:
-    long = (0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue) ** (1 / 3)
-    medium = (0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue) ** (1 / 3)
-    short = (0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue) ** (1 / 3)
+    long = math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue)
+    medium = math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue)
+    short = math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue)
     a = 1.9779984951 * long - 2.4285922050 * medium + 0.4505937099 * short
     b = 0.0259040371 * long + 0.7827717662 * medium - 0.8086757660 * short
     return Colour(math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360)
@@ -116,7 +116,7 @@ def channels_of(text: str) -> Channels:
         hue, saturation, lightness = (float(value) for value in match.groups())
         values = list(colorsys.hls_to_rgb(hue / 360, min(lightness, 100) / 100, min(saturation, 100) / 100))
     else:
-        raise ThemeError(f"{text!r} is not a colour to start from. Use '#0f766e', rgb(), hsl() or oklch().")
+        raise ThemeError(f"{text!r} is not a colour.")
     red, green, blue = (_linear(value) for value in values)
     return red, green, blue
 

@@ -47,7 +47,8 @@ The tokens are the CSS variables of Beer CSS, without the two dashes: `primary`,
 `on-success-container`, `warning`, `on-warning`, `warning-container`, `on-warning-container`, `info`, `on-info`,
 `info-container` and `on-info-container`.
 
-A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on.
+A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on. A name that is not in
+this list raises no error.
 
 ## Icons
 

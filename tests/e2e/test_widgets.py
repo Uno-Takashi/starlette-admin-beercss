@@ -1,5 +1,7 @@
 """Dashboards: cards with figures, charts, and the colours that the documentation of starlette-admin names."""
 
+import re
+
 import pytest
 from playwright.sync_api import expect
 
@@ -44,6 +46,8 @@ def test_every_named_colour_can_be_read(goto, contrast, scheme):
     for name in BUTTONS.split():
         button = page.locator(f"button.btn-{name}")
         assert contrast(button) >= 4.5, name
+        button.hover()
+        assert contrast(button) >= 4.5, f"{name} under the pointer"
         assert "primary" in name or button.evaluate(look) != plain, name
 
 
@@ -62,6 +66,16 @@ def test_a_small_chart_has_the_colour_of_its_text(goto):
         assert area.evaluate("path => getComputedStyle(path).fill").endswith("/ 0.16)")
 
 
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_the_script_for_charts_can_read_the_colours(goto, scheme):
+    """It makes the area below a line paler, which it can do with these notations only."""
+    page = goto("widgets", scheme)
+    names = TEXTS.split()[6:]
+    read = "names => names.map((name) => getComputedStyle(document.documentElement).getPropertyValue(`--tblr-${name}`))"
+    values = page.evaluate(read, names)
+    assert [value for value in values if not re.fullmatch(r"#\w{6}|rgb.*", value.strip())] == []
+
+
 def test_the_titles_of_a_dark_chart(goto):
     page = goto("widgets", "dark")
     title, label = page.locator(".apexcharts-xaxis-title-text"), page.locator(".apexcharts-xaxis-label").first
@@ -72,14 +86,11 @@ def test_the_titles_of_a_dark_chart(goto):
 def test_nothing_lies_over_the_top_bar(goto):
     page = goto("widgets")
     page.set_viewport_size({"width": 1280, "height": 400})
-    # A chart is drawn again when the window gets another size.
-    page.reload()
-    expect(page.locator(".apexcharts-toolbar").first).to_be_visible()
-    behind = """() => {
+    # A chart is drawn again when its width changes, so the tool is looked up every time.
+    page.wait_for_function("""() => {
         const tool = document.querySelector('.apexcharts-toolbar');
+        if (!tool) return false;
         scrollBy({ top: tool.getBoundingClientRect().y - 20, behavior: 'instant' });
-        const { right, top } = tool.getBoundingClientRect();
-        const seen = document.elementFromPoint(right - 5, top + 5);
-        return [top > 0 && top < 40, seen.closest('.apexcharts-canvas') === null];
-    }"""
-    assert page.evaluate(behind) == [True, True]
+        const { right, y } = tool.getBoundingClientRect();
+        return y > 0 && y < 40 && !document.elementFromPoint(right - 5, y + 5).closest('.apexcharts-canvas');
+    }""")

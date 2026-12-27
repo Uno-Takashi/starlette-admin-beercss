@@ -62,18 +62,6 @@
     --tblr-warning: var(--warning);
     --tblr-danger: var(--error);
     --tblr-info: var(--info);
-    --tblr-blue: light-dark(#034deb, #aac7ff);
-    --tblr-azure: light-dark(#006398, #8ccdff);
-    --tblr-indigo: light-dark(#4f39f6, #b9c3ff);
-    --tblr-purple: light-dark(#8b00e7, #d5baff);
-    --tblr-pink: light-dark(#ba0060, #ffb1c7);
-    --tblr-red: light-dark(#c00010, #ffb4aa);
-    --tblr-orange: light-dark(#a73a00, #ffb59a);
-    --tblr-yellow: light-dark(#805600, #ffba49);
-    --tblr-lime: light-dark(#3f6a00, #90db3b);
-    --tblr-green: light-dark(#006e2d, #4be176);
-    --tblr-teal: light-dark(#006a61, #55dbcb);
-    --tblr-cyan: light-dark(#006780, #51d5fd);
 
     --tblr-font-weight-medium: 500;
     --tblr-font-weight-bold: 500;
@@ -82,6 +70,36 @@
     --tblr-box-shadow-modal: var(--elevate3);
     --tblr-table-hover-bg: var(--hover);
     --tblr-table-hover-color: var(--on-surface);
+  }
+
+  /* Without `light-dark()`, for the same reason as the registered colours below. */
+  :root {
+    --tblr-blue: #034deb;
+    --tblr-azure: #006398;
+    --tblr-indigo: #4f39f6;
+    --tblr-purple: #8b00e7;
+    --tblr-pink: #ba0060;
+    --tblr-red: #c00010;
+    --tblr-orange: #a73a00;
+    --tblr-yellow: #805600;
+    --tblr-lime: #3f6a00;
+    --tblr-green: #006e2d;
+    --tblr-teal: #006a61;
+    --tblr-cyan: #006780;
+  }
+  :root.dark {
+    --tblr-blue: #aac7ff;
+    --tblr-azure: #8ccdff;
+    --tblr-indigo: #b9c3ff;
+    --tblr-purple: #d5baff;
+    --tblr-pink: #ffb1c7;
+    --tblr-red: #ffb4aa;
+    --tblr-orange: #ffb59a;
+    --tblr-yellow: #ffba49;
+    --tblr-lime: #90db3b;
+    --tblr-green: #4be176;
+    --tblr-teal: #55dbcb;
+    --tblr-cyan: #51d5fd;
   }
 }
 
