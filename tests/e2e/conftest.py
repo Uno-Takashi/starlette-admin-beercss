@@ -94,7 +94,7 @@ def watched(browser: Browser, server: str):
 def load(route: Route) -> dict:
     for _ in range(4):
         try:
-            answer = route.fetch()
+            answer = route.fetch(timeout=PATIENCE / 2)
             break
         except Error as error:
             failure = error
