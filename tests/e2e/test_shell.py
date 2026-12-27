@@ -111,6 +111,20 @@ def test_sidebar_is_a_drawer_on_phones(goto):
     expect(page).to_have_url(re.compile("/book/list$"))
 
 
+def test_the_menu_appears_at_once_with_less_motion(goto):
+    page = goto()
+    page.emulate_media(reduced_motion="reduce")
+    page.set_viewport_size({"width": 390, "height": 800})
+    page.reload()
+    link = page.locator("#sidebar").get_by_role("link", name="Books", include_hidden=True)
+    expect(link).to_be_hidden()
+    opened = """link => {
+        document.querySelector("[data-sidebar-toggle]").click();
+        return getComputedStyle(link).visibility;
+    }"""
+    assert link.evaluate(opened) == "visible"
+
+
 def test_the_drawer_takes_the_focus(goto):
     page = goto()
     page.emulate_media(reduced_motion="no-preference")

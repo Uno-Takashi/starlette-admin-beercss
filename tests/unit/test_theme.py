@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from starlette_admin_beercss.domain._palettes import PALETTES
@@ -19,6 +21,10 @@ def contrast(first, second):
         ("rgb(1 2 3 / 50%)", "rgb(1 2 3 / 50%)"),
         ("var(--chart-1)", "var(--chart-1)"),
         (" rebeccapurple ", "rebeccapurple"),
+        ("currentColor", "currentColor"),
+        ("hsl(120deg, 100%, 50%, .5)", "hsl(120deg, 100%, 50%, .5)"),
+        ("oklch(62% none none)", "oklch(62% none none)"),
+        ("color(display-p3 1 0 0 / 50%)", "color(display-p3 1 0 0 / 50%)"),
     ],
 )
 def test_colours_are_accepted(value, expected):
@@ -35,6 +41,13 @@ def test_colours_are_accepted(value, expected):
         "",
         "expression(1)",
         "red;",
+        "blu",
+        "inherit",
+        "rgb(red)",
+        "rgb(1 2)",
+        "oklch(1.2.3 0.2 200)",
+        None,
+        5,
     ],
 )
 def test_anything_else_is_refused(value):
@@ -58,7 +71,7 @@ PAIRS = [
 ]
 
 
-@pytest.mark.parametrize("accent", [*sorted(PALETTES), "#ffff00", "#000000", "rgb(255 0 255)"])
+@pytest.mark.parametrize("accent", [*sorted(PALETTES), "#ffff00", "#000000", "rgb(255 0 255)", "oklch(0.1 0.4 30)"])
 def test_text_is_readable_whatever_the_colour(accent):
     theme = build_theme(accent=accent)
     for mode in (theme.light, theme.dark):
@@ -110,20 +123,28 @@ def test_stylesheet():
 
 
 @pytest.mark.parametrize(
-    "options",
+    ("options", "message"),
     [
-        {"accent": "bleu"},
-        {"accent": "color(srgb 1 0 0)"},
-        {"base": "nope"},
-        {"radius": "1rem;}"},
-        {"tokens": {"light": {"bad name": "red"}}},
-        {"tokens": {"light": {"x{}": "red"}}},
-        {"tokens": {"light": {"x\n": "red"}}},
-        {"tokens": {"night": {"primary": "red"}}},
+        ({"accent": "bleu"}, "accent: 'bleu' is not a colour to start from."),
+        ({"accent": "color(srgb 1 0 0)"}, "accent: 'color(srgb 1 0 0)' is not a colour to start from."),
+        ({"accent": "oklch(1.2.3 0.2 200)"}, "accent: "),
+        ({"accent": 5}, "accent: 5 is not a colour to start from."),
+        ({"base": "nope"}, "base: 'nope' is not a colour to start from."),
+        ({"radius": "1rem;}"}, "radius must be a length such as '0.5rem', not '1rem;}'."),
+        ({"radius": 5}, "radius must be a length"),
+        ({"tokens": "red"}, "tokens is a dictionary, not 'red'."),
+        ({"tokens": {"night": {}, 5: {}}}, "tokens has the keys 'light' and 'dark', not 'night', 5."),
+        ({"tokens": {"light": "red"}}, "tokens['light'] is a dictionary, not 'red'."),
+        ({"tokens": {"dark": {"bad name": "red"}}}, "tokens['dark']: 'bad name' is not a token name."),
+        ({"tokens": {"light": {"x{}": "red"}}}, "tokens['light']: 'x{}' is not a token name."),
+        ({"tokens": {"light": {"x\n": "red"}}}, "is not a token name."),
+        ({"tokens": {"light": {5: "red"}}}, "tokens['light']: 5 is not a token name."),
+        ({"tokens": {"light": {"card": "blu"}}}, "tokens['light']['card']: 'blu' is not a CSS colour."),
+        ({"tokens": {"light": {"card": None}}}, "tokens['light']['card']: 'None' is not a CSS colour."),
     ],
 )
-def test_mistakes_are_reported(options):
-    with pytest.raises(ThemeError):
+def test_mistakes_are_reported(options, message):
+    with pytest.raises(ThemeError, match=re.escape(message)):
         build_theme(**options)
 
 

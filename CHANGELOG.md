@@ -8,6 +8,7 @@ The versions follow [Semantic Versioning](https://semver.org/).
 
 - The files of the theme are in a folder of their own, `static/starlette_admin_beercss/`. A `css/shell.css` in the
   `static_dir` of an application does not replace the theme's any more
+- An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 
 ### Fixed
 
@@ -26,6 +27,10 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - Titles of the axes, rings and heat maps of a chart can be read on a dark page
 - Words that a search has found can be read on a dark page, and the hint in a field for several values is darker
 - The link "Skip to main content" is no longer behind the top bar
+- A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`.
+  The same for an accent such as `oklch(1.2.3 0.2 200)`, and a dark, strong one such as `oklch(0.1 0.4 30)` works
+- The text of an outlined button in the row under the pointer can be read well enough
+- With reduced motion the menu on a phone appears at once
 
 ## 0.1.0 (2026-12-26)
 
