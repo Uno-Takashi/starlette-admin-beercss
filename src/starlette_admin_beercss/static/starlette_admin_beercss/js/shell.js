@@ -26,6 +26,10 @@
     // Back to a page that the browser has kept
     addEventListener('pageshow', (event) => event.persisted && reset());
     toggle.addEventListener('click', () => {
+      if (narrow.matches && isOpen()) {
+        closeDrawer();
+        return;
+      }
       if (narrow.matches) {
         root.dataset.drawer = '';
         update();
