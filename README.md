@@ -1,6 +1,8 @@
 # starlette-admin-beercss
 
 [![CI](https://github.com/Uno-Takashi/starlette-admin-beercss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Uno-Takashi/starlette-admin-beercss/actions/workflows/ci.yml?query=branch%3Amain)
+[![PyPI](https://img.shields.io/pypi/v/starlette-admin-beercss)](https://pypi.org/project/starlette-admin-beercss/)
+[![Coverage](https://img.shields.io/endpoint?url=https://uno-takashi.github.io/starlette-admin-beercss/coverage/badge.json)](https://uno-takashi.github.io/starlette-admin-beercss/coverage/)
 
 A theme for [starlette-admin](https://github.com/jowilf/starlette-admin), the admin of Starlette and FastAPI
 applications, in Material Design 3. It is built on [Beer CSS](https://www.beercss.com).
@@ -19,7 +21,7 @@ light and dark. Saving and running actions need a server, so they do nothing the
 - **starlette-admin only.** No other Python dependency, no Node.js, and no style or font from another server.
 - **Eight languages.** All those of starlette-admin: English, Chinese (simplified and traditional), French, German,
   Portuguese, Russian and Turkish.
-- **Tested versions.** starlette-admin 1.0.5 on Python 3.11 to 3.14.
+- **Tested versions.** starlette-admin 1.0.5 on Python 3.11 to 3.15.
 
 ## Installation
 
