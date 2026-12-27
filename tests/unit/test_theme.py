@@ -131,7 +131,8 @@ def test_an_update_does_not_change_the_colours_of_an_application():
 
 def test_base_sets_the_surfaces_only():
     theme = build_theme(base="slate")
-    assert "surface" in theme.light
+    # A pale colour gives a paler tint than a strong one.
+    assert (theme.light["surface"], theme.light["outline"]) == ("#f8f9fc", "#74777b")
     assert "primary" not in theme.light
     both = build_theme(base="slate", accent="red")
     assert both.light["surface"] == theme.light["surface"]
