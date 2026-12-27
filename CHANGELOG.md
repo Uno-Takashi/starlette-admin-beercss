@@ -21,7 +21,8 @@ The versions follow [Semantic Versioning](https://semver.org/).
   page
 - The menu shows the colour scheme that was chosen in another window, and a page that the browser kept ("Back") is up
   to date again
-- On a phone the menu closes with a click on a link, and takes the keyboard focus when it opens, also with animations
+- On a phone the menu closes with a click on a link and when the Tab key leaves it, and takes the keyboard focus when
+  it opens, also with animations
 - A page on paper has no empty column for the menu, and a page with the dark scheme prints dark text on white
 - Icons, switches, badges and filled buttons are printed, and icons, checkboxes and switches can be seen in the
   contrast themes of a system ("forced colours")
@@ -38,7 +39,10 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - With reduced motion the menu on a phone appears at once
 - The menus and dialogs of TinyMCE and of the JSON editor have the colours of the page
 - The button that closes a dialog or a message shows the keyboard focus
-- The current entry of the menu can be told in the contrast themes of a system
+- In the contrast themes of a system, the current entry of the menu, the current page and tab, the marked entry of a
+  list and the chosen day of a calendar can be told, and the icons of the JSON editor can be seen. Open menus, dialogs
+  and calendars have an edge
+- The link around a picture and the search field of the JSON editor show the keyboard focus
 
 ## 0.1.0 (2026-12-26)
 

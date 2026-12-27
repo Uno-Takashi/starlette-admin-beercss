@@ -256,10 +256,22 @@
     }
   }
 
-  /* Forced colours leave out the background of the current entry. */
+  /* Forced colours leave out shadows and backgrounds: what is current, and the edge of what opens. */
   @media (forced-colors: active) {
     #sidebar a[aria-current="page"] {
       border-inline-start: 0.25rem solid Highlight;
+    }
+    :is(.nav-tabs .nav-link.nav-link.active, .page-item.active > .page-link.page-link) {
+      color: HighlightText;
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+    :is(.dropdown-menu, .modal-content, .popover, .inline-edit-popover, .select2-dropdown, .flatpickr-calendar) {
+      outline: 1px solid;
+    }
+    /* Beer CSS lets the entries take over the outline of their menu. */
+    .dropdown-item:not(:focus-visible) {
+      outline: none;
     }
   }
 
