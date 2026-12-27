@@ -36,6 +36,8 @@ The versions follow [Semantic Versioning](https://semver.org/).
   The same for an accent such as `oklch(1.2.3 0.2 200)`, and a dark, strong one such as `oklch(0.1 0.4 30)` works
 - The text of an outlined button in the row under the pointer can be read well enough
 - With reduced motion the menu on a phone appears at once
+- The menus and dialogs of TinyMCE and of the JSON editor have the colours of the page
+- The button that closes a dialog or a message shows the keyboard focus
 
 ## 0.1.0 (2026-12-26)
 
