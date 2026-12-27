@@ -1,1 +1,1 @@
-"""Colours in plain Python: nothing here knows Starlette."""
+"""What the options of the theme mean. Nothing here knows Starlette."""
