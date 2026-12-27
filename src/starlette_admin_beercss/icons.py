@@ -33,9 +33,6 @@ SYMBOLS = {
     "nav.language": "translate",
     "nav.world": "public",
     "nav.user": "person",
-    # Of starlette-admin after 1.0.5
-    "nav.sidebar_toggle": "menu_open",
-    "nav.item_fallback": "radio_button_unchecked",
     "flash.success": "check_circle",
     "flash.warning": "warning",
     "flash.error": "error",

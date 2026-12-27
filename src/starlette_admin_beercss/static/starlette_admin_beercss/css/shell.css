@@ -1,4 +1,4 @@
-/* The page around the content: top bar, drawer, titles and login. From django-beercss-admin. */
+/* The page around the content: top bar, drawer, titles and login. */
 @layer admin {
   /* So that a field with an error, which the browser scrolls to, is not behind the top bar */
   html {

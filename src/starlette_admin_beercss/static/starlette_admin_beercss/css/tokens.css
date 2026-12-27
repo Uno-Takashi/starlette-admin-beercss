@@ -1,5 +1,5 @@
-/* Tokens. First those that Beer CSS does not have, from django-beercss-admin; then Tabler's names for the tokens of this
-   theme, the only thing that the `*-compat.css` files and the stylesheets of core read. */
+/* Tokens. First those that Beer CSS does not have; then Tabler's names for the tokens of this theme, the only thing that
+   the `*-compat.css` files and the stylesheets of core read. */
 @layer theme {
   :root {
     color-scheme: light dark;
