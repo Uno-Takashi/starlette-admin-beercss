@@ -88,12 +88,6 @@ jobs:
       - env:
           BROWSER: ${{ matrix.browser }}
         run: uv run --only-group dev nox -s "e2e(browser='$BROWSER')"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-        if: failure()
-        with:
-          name: pictures-${{ matrix.browser }}
-          path: artifacts
-          retention-days: 7
 
   publish:
     name: Publish the preview

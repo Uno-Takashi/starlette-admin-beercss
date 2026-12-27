@@ -12,12 +12,23 @@ class State(NamedTuple):
     path: str
     act: Act | None = None
     whole_page: bool = False
+    on_desktop: bool = True
     on_phone: bool = False
     changes_data: bool = False
 
 
 def click(selector: str) -> Act:
     return lambda page: page.click(selector)
+
+
+def drawer(page: Page) -> None:
+    page.click("[data-sidebar-toggle]")
+    # It has arrived when its first link can be clicked.
+    page.locator("#sidebar a").first.click(trial=True)
+
+
+def language_menu(page: Page) -> None:
+    page.click(".dropdown:has(.language-switcher-item) > [data-bs-toggle]:visible")
 
 
 def row_menu(page: Page) -> None:
@@ -32,12 +43,12 @@ def modal(page: Page) -> None:
 
 def export_modal(page: Page) -> None:
     page.click("[data-sa-name=export]")
-    page.wait_for_selector("#modal-action.show select, #modal-action.show input")
+    page.wait_for_selector("#modal-action.show :is(select, input)")
 
 
-def inline_edit(page: Page, field: str = "title") -> None:
-    page.click(f"tbody tr:nth-child(2) td[data-sa-field={field}] .inline-edit-value")
-    page.wait_for_selector(".inline-edit-popover :is(input, select)", state="attached")
+def inline_edit(page: Page) -> None:
+    page.click("tbody tr:nth-child(2) td[data-sa-field=title] .inline-edit-value")
+    page.wait_for_selector(".inline-edit-popover input")
 
 
 def inline_edit_relation(page: Page) -> None:
@@ -62,11 +73,12 @@ def select2(page: Page) -> None:
 
 def calendar(page: Page) -> None:
     page.click("#published_on ~ input")
+    page.wait_for_selector(".flatpickr-calendar.open")
 
 
 def invalid(page: Page) -> None:
+    """What the browser says about a form."""
     page.click(".card-footer button:not([name])")
-    page.wait_for_load_state()
 
 
 def server_errors(page: Page) -> None:
@@ -119,8 +131,8 @@ def import_result(page: Page) -> None:
 
 def tab(label: str) -> Act:
     def act(page: Page) -> None:
-        page.click(f"[role=tab]:has-text('{label}')")
-        page.wait_for_timeout(400)
+        page.get_by_role("tab", name=label).click()
+        page.get_by_role("tabpanel", name=label).wait_for()
 
     return act
 
@@ -137,25 +149,19 @@ def help_popover(page: Page) -> None:
     page.wait_for_selector(".popover.show")
 
 
-def counted(page: Page) -> None:
-    # It counts while it is in the window.
-    page.locator("[data-countup]").scroll_into_view_if_needed()
-    # The number starts again at 0 when it leaves the window, which a picture of the whole page makes it do.
-    page.locator("text=1,284").evaluate("number => number.replaceWith(number.cloneNode(true))")
-    page.evaluate("scrollTo(0, 0)")
-
-
 def wrong_password(page: Page) -> None:
     page.fill("#username", "admin")
     page.fill("#password", "wrong")
     page.click("form [type=submit]")
+    page.wait_for_selector(".alert, .invalid-feedback")
 
 
 STATES: dict[str, State] = {
     "login": State("login", on_phone=True),
     "login-invalid": State("login", wrong_password),
     "home": State("", whole_page=True, on_phone=True),
-    "home-menu": State("", click(".dropdown:has(.language-switcher-item) > [data-bs-toggle]:visible")),
+    "home-menu": State("", language_menu),
+    "drawer": State("", drawer, on_desktop=False, on_phone=True),
     "list": State("book/list", on_phone=True),
     "list-links": State("tag/list"),
     "list-icons": State("author/list"),
@@ -187,7 +193,7 @@ STATES: dict[str, State] = {
     "sample-code": State("sample/edit?pk=1", code, whole_page=True),
     "sample-lists": State("sample/edit?pk=1", tab("Lists"), whole_page=True, on_phone=True),
     "sample-detail": State("sample/detail?pk=1", whole_page=True),
-    "widgets": State("widgets", counted, whole_page=True, on_phone=True),
+    "widgets": State("widgets", whole_page=True, on_phone=True),
     "import-result": State("tag/list", import_result, changes_data=True),
     "list-flash": State("book/list", inline_edit_saved, changes_data=True),
 }
@@ -199,10 +205,3 @@ def log_in(page: Page, base: str) -> None:
     page.fill("#password", "admin")
     page.click("form [type=submit]")
     page.wait_for_url(f"{base}/admin/")
-
-
-def open_state(page: Page, base: str, state: State) -> None:
-    page.goto(f"{base}/admin/{state.path}")
-    if state.act:
-        state.act(page)
-    page.wait_for_timeout(300)
