@@ -11,7 +11,8 @@ The versions follow [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - The files of the theme are in a folder of their own, `static/starlette_admin_beercss/`. A `css/shell.css` in the
-  `static_dir` of an application does not replace the theme's any more
+  `static_dir` of an application does not replace the theme's any more. To replace it on purpose, put the file at
+  `starlette_admin_beercss/css/shell.css` in that folder
 - Every version of starlette-admin 1 from 1.0.5 is accepted, not only 1.0
 - An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 

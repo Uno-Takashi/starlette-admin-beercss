@@ -29,8 +29,9 @@ admin = Admin(engine, theme=BeerCssTheme())
 ```
 
 The theme serves its files from the address of the admin, together with those of starlette-admin. They are in a folder
-of their own, `starlette_admin_beercss/`, so a `css/shell.css` in the `static_dir` of an application does not replace
-one. The version of the package is part of their addresses, so browsers load them again after an update.
+of their own, `starlette_admin_beercss/`. A file with the same path in the `static_dir` of an application, such as
+`starlette_admin_beercss/css/shell.css`, replaces the one of the theme. The version of the package is part of their
+addresses, so browsers load them again after an update.
 
 For other languages than English, install starlette-admin with its extra `i18n`, as without the theme:
 
@@ -56,5 +57,5 @@ An own stylesheet is in no cascade layer, so it wins over the theme without `!im
 The class names of Tabler and Bootstrap that starlette-admin itself uses have a style, such as `card`, `btn`, `badge`,
 `row` and `d-flex`. Others do not: the stylesheet of Tabler is not loaded.
 
-Buttons and fields without a class look as the browser draws them. The components of Beer CSS that are written with
-classes and elements of their own, such as `<article class="round">`, can be used in own pages.
+A `<button>` without a class is a filled button of Beer CSS. Its other components, such as `<article class="round">`, can
+be used in own pages too. Fields without a class look as the browser draws them.
