@@ -30,4 +30,7 @@ These are the same with its own theme:
   The tests make sure that the theme adds none.
 - The numbers on the bars of a narrow chart overlap.
 
+The theme is tested with starlette-admin 1.0.5. A later version can bring markup that the theme has no style for yet: such
+parts work, and look plain.
+
 Browsers older than those in [Installation](installation.md#requirements) are not supported.

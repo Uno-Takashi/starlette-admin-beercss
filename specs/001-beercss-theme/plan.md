@@ -4,7 +4,7 @@
 
 ## Technical Context
 
-Python 3.11 to 3.14; starlette-admin 1.0.5 and later 1.0 versions; Beer CSS 5 with the font Material Symbols, built with
+Python 3.11 to 3.15; starlette-admin 1.0.5 and later versions below 2; Beer CSS 5 with the font Material Symbols, built with
 esbuild. Tests with pytest; Playwright and axe for the browsers.
 
 ## Decisions

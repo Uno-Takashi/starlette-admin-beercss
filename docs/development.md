@@ -39,15 +39,22 @@ searching in a list need a server. CI publishes the same folder on
 
 | Command | |
 |---|---|
-| `uv run pytest` | Everything, the browser tests in Chromium |
+| `uv run pytest -m "not e2e"` | Without a browser, in parallel with pytest-xdist |
 | `uv run pytest -n0 -k name` | One test, without parallel processes, for debugging |
-| `uv run pytest -m "not e2e"` | Without the browser |
+| `uv run pytest tests/e2e -n 4 --dist load` | The browser tests in Chromium |
+| `E2E_BROWSER=firefox uv run pytest tests/e2e -n 4 --dist load` | In another browser: `firefox` or `webkit`, the engine of Safari |
 | `uv run nox` | Every supported Python, the lowest versions, the wheel and the source archive |
+| `uv run nox -s tests-3.14` | One Python |
+| `uv run nox -s lowest` | The lowest versions that `pyproject.toml` allows |
+| `uv run nox -s coverage` | One coverage report from all versions that `nox` has run, in `build/coverage` |
+| `uv run nox -s e2e` | The browser tests in Chromium, Firefox and WebKit |
+| `uv run nox -s options` | Every state of the pages with other colours than the default ones |
 | `uv run nox -s package` | The wheel with nothing but starlette-admin |
 | `uv run nox -s sdist` | The tests in the unpacked source archive |
-| `uv run nox -s e2e` | The browser tests in Chromium, Firefox and WebKit |
-| `uv run nox -s "e2e(browser='firefox')"` | The same in one of them |
 | `uv run ruff check . && uv run ruff format --check .` | Style |
+
+CI runs all of them. It fails when the tests without a browser reach less than 95 % of the lines and branches. The
+[report of `main`](https://uno-takashi.github.io/starlette-admin-beercss/coverage/) is published with the preview.
 
 The browser tests go through about 40 states of the pages, named in `scripts/states.py`, light and dark, and the important
 ones also on a phone. Each fails when a script reports an error, when the page is wider than its window, when something
@@ -56,10 +63,6 @@ a fault that starlette-admin's own theme does not have.
 
 TinyMCE comes from cdn.jsdelivr.net. Only the tests of the editor load it, and they are skipped when that server does not
 answer.
-
-More than four Firefoxes at once time out.
-
-CI runs the same on Linux, with a job for each browser.
 
 CI also looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check
 before a push, run it outside the container:
@@ -76,10 +79,8 @@ ACCENT=rose uv run python scripts/screenshot.py artifacts/rose
 uv run python scripts/screenshot.py artifacts/core --theme core    # Tabler, to compare
 ```
 
-The script takes the states of the browser tests, and fails when a page has a problem.
-
-If a change alters the look, look at the pictures, and add them to the pull request as an artifact:
-`gh pr-artifact publish`.
+The script takes the states of the browser tests, and fails when a page has a problem. If a change alters the look, look
+at the pictures, and add them to the pull request as an artifact.
 
 ## Assets
 
@@ -123,9 +124,15 @@ stylesheets and their order.
 
 ## Changes
 
-Specifications are kept in `specs/`. Every change is a small pull request with an entry under `## Unreleased` in
-`CHANGELOG.md` if users notice it. A new option needs a test and a line in these documents. A change of
-`tabler-compat.css` or `widgets-compat.css` belongs into the sister themes too, see [Shared files](shared-files.md).
+Specifications are kept in `specs/` ([Spec Kit](https://github.com/github/spec-kit)), and the principles in the
+[constitution](../.specify/memory/constitution.md). Every change is a small pull request with an entry under
+`## Unreleased` in `CHANGELOG.md` if users notice it. A new option needs a test and a line in these documents.
+
+A change of `tabler-compat.css` or `widgets-compat.css` belongs into the sister themes too, see
+[Shared files](shared-files.md).
+
+Two skills for Claude Code hold the steps of regular work: `/maintenance` updates the dependencies, the actions and the
+assets, and `/release` publishes a version. Both ask before anything is published.
 
 ## A new version of starlette-admin
 
@@ -134,7 +141,7 @@ Specifications are kept in `specs/`. Every change is a small pull request with a
 2. `uv run python scripts/class_coverage.py` lists those class names. Style them in `tabler-compat.css`, or add them to
    `KNOWN` in the script when there is nothing to do.
 3. Take pictures before and after, in light and dark, and look at them.
-4. Change the version in `README.md` and `docs/`, and the limits in `pyproject.toml` if it is a new minor version.
+4. Change the version in `README.md` and `docs/`.
 
 ## A release
 

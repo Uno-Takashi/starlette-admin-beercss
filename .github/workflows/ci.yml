@@ -8,14 +8,41 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A run on `main` publishes the preview, so it is not stopped halfway.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
+env:
+  UV_PYTHON_PREFERENCE: only-managed
+
 jobs:
-  checks:
-    name: Lint and tests
+  lint:
+    name: Lint and built assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm --prefix frontend ci
+      - name: The committed assets match their sources
+        run: npm --prefix frontend run check
+
+  secrets:
+    name: Secrets
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -30,30 +57,87 @@ jobs:
         run: |
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" "$GITLEAKS" \
             git /repo --config /repo/.gitleaks.toml --log-opts=HEAD --redact --verbose --no-banner
+
+  tests:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run pytest -m "not e2e"
-      - name: The other Python versions, the lowest versions and the wheel
-        env:
-          UV_PYTHON_PREFERENCE: only-managed
-        run: uv run nox -s tests-3.11 tests-3.12 tests-3.13 lowest package
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+      - env:
+          PYTHON: ${{ matrix.python }}
+        run: uv run nox -s "tests-$PYTHON"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          node-version: lts/*
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm --prefix frontend ci --no-fund --no-audit
-      - name: The committed files match their sources
-        run: npm --prefix frontend run check
+          name: coverage-data-${{ matrix.python }}
+          path: .coverage.*
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  environments:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Lowest versions, session: lowest }
+          - { name: The wheel alone, session: package }
+          - { name: The source archive, session: sdist }
+          - { name: All states with other options, session: options }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - env:
+          SESSION: ${{ matrix.session }}
+        run: uv run nox -s "$SESSION"
+
+  coverage:
+    name: Coverage
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: coverage-data-*
+          merge-multiple: true
+      - run: uv run nox -s coverage
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: coverage
+          path: build/coverage
+          if-no-files-found: error
+          retention-days: 7
 
   preview:
     name: Static preview
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -73,7 +157,7 @@ jobs:
   browser:
     name: Browser, ${{ matrix.browser }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -85,14 +169,15 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
+      - run: uv sync --frozen
       - env:
           BROWSER: ${{ matrix.browser }}
-        run: uv run --only-group dev nox -s "e2e(browser='$BROWSER')"
+        run: uv run nox -s "e2e(browser='$BROWSER')"
 
   publish:
-    name: Publish the preview
+    name: Publish the preview and the coverage
     if: github.ref == 'refs/heads/main'
-    needs: [checks, preview, browser]
+    needs: [lint, secrets, tests, environments, coverage, preview, browser]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -106,6 +191,10 @@ jobs:
         with:
           name: preview
           path: site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: coverage
+          path: site/coverage
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: site

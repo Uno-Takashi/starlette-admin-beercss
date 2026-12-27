@@ -3,8 +3,10 @@
 import ast
 import importlib
 import inspect
+import json
 import re
 import textwrap
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -91,3 +93,15 @@ def test_the_contract_is_complete():
     assert {*re.findall(r"\b(BeerCss\w+|ThemeError)\b", contract), "BeerCssConfig"} == set(
         starlette_admin_beercss.__all__
     )
+
+
+def test_the_versions_are_the_same_everywhere():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    versions = re.findall(r"Python :: (3\.\d+)", "\n".join(project["classifiers"]))
+    assert project["requires-python"] == f">={versions[0]}"
+    assert f"| Python | {', '.join(versions)} |" in text("installation.md")
+    assert f"on Python {versions[0]} to {versions[-1]}." in (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"PYTHON = {json.dumps(versions)}" in (ROOT / "noxfile.py").read_text(encoding="utf-8")
+    # The source archive has no workflows.
+    if (workflow := ROOT / ".github/workflows/ci.yml").exists():
+        assert f"python: {json.dumps(versions)}" in workflow.read_text(encoding="utf-8")
