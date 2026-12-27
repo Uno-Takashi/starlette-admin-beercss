@@ -355,30 +355,30 @@
     background-color: var(--surface-container-high);
     border: 0;
   }
-  :is(.alert-success, .text-bg-success) {
-    color: var(--on-success-container);
-    background-color: var(--success-container);
-  }
-  .alert-warning {
-    color: var(--on-warning-container);
-    background-color: var(--warning-container);
-  }
-  :is(.alert-danger, .text-bg-danger) {
-    color: var(--on-error-container);
-    background-color: var(--error-container);
-  }
-  .alert-info {
-    color: var(--on-info-container);
-    background-color: var(--info-container);
-  }
-  div.card > .alert {
-    border-radius: 0;
-  }
   .badge {
     padding: 0.1875rem 0.5rem;
     color: var(--on-surface-variant);
     background-color: var(--surface-container-highest);
     border-radius: 0.5rem;
+  }
+  :is(.alert-success, .bg-success, .text-bg-success) {
+    color: var(--on-success-container);
+    background-color: var(--success-container);
+  }
+  :is(.alert-warning, .bg-warning, .text-bg-warning) {
+    color: var(--on-warning-container);
+    background-color: var(--warning-container);
+  }
+  :is(.alert-danger, .bg-danger, .text-bg-danger) {
+    color: var(--on-error-container);
+    background-color: var(--error-container);
+  }
+  :is(.alert-info, .bg-info, .text-bg-info) {
+    color: var(--on-info-container);
+    background-color: var(--info-container);
+  }
+  div.card > .alert {
+    border-radius: 0;
   }
   .badge:is(.bg-primary, .bg-primary-lt, .text-bg-primary) {
     color: var(--on-secondary-container);

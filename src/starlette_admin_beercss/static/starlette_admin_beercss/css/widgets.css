@@ -66,6 +66,10 @@ div.jsoneditor.jsoneditor,
   border: 0;
   border-radius: var(--radius-menu);
 }
+/* The bar around the search is dark in both modes, and the fields of Material have no background. */
+div.jsoneditor.jsoneditor :is(.jsoneditor-frame, .jsoneditor-search input) {
+  background-color: var(--surface-container-low);
+}
 /* The controls of the editor in a list are as high as its buttons. */
 .inline-edit-popover.inline-edit-popover {
   --inline-edit-control-height: 2.5rem;
