@@ -357,9 +357,12 @@
   }
   .badge {
     padding: 0.1875rem 0.5rem;
-    color: var(--on-surface-variant);
     background-color: var(--surface-container-highest);
     border-radius: 0.5rem;
+  }
+  /* White is for a badge in a colour of the application. A name such as `bg-red` has none here. */
+  .badge:is(:not(.text-white), [class*="bg-"]) {
+    color: var(--on-surface-variant);
   }
   :is(.alert-success, .bg-success, .text-bg-success) {
     color: var(--on-success-container);
