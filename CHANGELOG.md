@@ -22,8 +22,8 @@ The versions follow [Semantic Versioning](https://semver.org/).
   page
 - The menu shows the colour scheme that was chosen in another window, and a page that the browser kept ("Back") is up
   to date again
-- On a phone the menu closes with its button, with a click on a link and when the Tab key leaves it, and takes the
-  keyboard focus when it opens, also with animations
+- On a phone the menu closes with a click on a link and when the Tab key leaves it, and takes the keyboard focus when
+  it opens, also with animations
 - A page on paper has no empty column for the menu, and a page with the dark scheme prints dark text on white
 - Icons, switches, badges and filled buttons are printed, and icons, checkboxes and switches can be seen in the
   contrast themes of a system ("forced colours")
@@ -52,6 +52,8 @@ The versions follow [Semantic Versioning](https://semver.org/).
 - The search field and the menu of a line in the JSON editor can be read
 - Undo and Redo of TinyMCE are pale while there is nothing to undo
 - A `badge` of an own page with `text-white` on a background of your own is white
+- The arrows that fold a JSON value in a list or on a detail page can be seen in the light scheme too, and show the
+  keyboard focus
 
 ## 0.1.0 (2026-12-26)
 
